@@ -36,11 +36,11 @@ const variants = {
 } as const;
 
 const transitions = {
-  "fade-up": { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+  "fade-up": { duration: 0.9, ease: "easeOut" },
   "slide-left": { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
   letter: { type: "spring", stiffness: 72, damping: 18, mass: 1.1 },
   wish: { type: "spring", stiffness: 92, damping: 19, mass: 0.9 },
-  closing: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+  closing: { duration: 1.1, ease: "easeOut" },
 } as const;
 
 export function Reveal({
