@@ -15,7 +15,7 @@ export function MusicSection() {
 
   return (
     <section className="music-section section-shell" aria-label={copy.music.eyebrow}>
-      <div className="music-section__copy">
+      <Reveal className="music-section__copy">
         <span className="eyebrow">{copy.music.eyebrow}</span>
         <p className="music-section__track">{birthday.music.title}</p>
         <span className="music-section__artist">{birthday.music.artist}</span>
@@ -106,10 +106,14 @@ export function BirthdaySections() {
       {birthday.photos.length > 0 && (
         <section className="gallery-section section-shell" id="album" aria-labelledby="gallery-title">
           <div className="section-heading section-heading--split">
+            <Reveal>
+            <Reveal>
             <div>
               <span className="eyebrow">FOTO</span>
               <h2 id="gallery-title">Foto-foto<br /><em>Mas.</em></h2>
             </div>
+          </Reveal>
+          </Reveal>
           </div>
           <div className="gallery-grid">
             {birthday.photos.map((photo, index) => (
