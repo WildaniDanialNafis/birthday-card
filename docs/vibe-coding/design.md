@@ -29,6 +29,9 @@ Every visual element and interaction must serve this arc. Avoid unrelated naviga
 - Create hierarchy through typography, whitespace, alignment, and editorial numbering—not gradients, glassmorphism, heavy shadows, glowing borders, or ornamental clutter.
 - Use the locally stored Cormorant Garamond font assets with an intentional readable sans-serif body face.
 - Keep the letter visually dominant. Supporting sections should be quieter.
+- Treat the letter as an editorial page, not a floating UI card: avoid heavy shadows and boxed-card styling.
+- Use a restrained drop cap, precise rules, and deliberate spacing only when they improve reading rhythm.
+- Give the closing candle a quiet, centered ritual on desktop while retaining a natural left-aligned reading flow on mobile.
 - Use thin rules and restrained surface separation where they clarify structure.
 - Do not add personal photography or substitute the recovery placeholder for a real image.
 
@@ -52,7 +55,7 @@ Every visual element and interaction must serve this arc. Avoid unrelated naviga
 
 - The opening invitation must be keyboard-operable and trap focus while modal.
 - The letter should be immediately readable; motion must not delay or gate access to the text.
-- Music is opt-in: do not depend on autoplay. Load the YouTube player only after the visitor requests it.
+- Music begins automatically when the visitor opens the letter. Request muted autoplay for browser-policy compatibility; keep YouTube controls visible so the visitor can enable sound. Do not claim audible autoplay is guaranteed.
 - The candle action is one-shot. Its state must be communicated in text and not only through animation or color.
 - Respect `prefers-reduced-motion`; essential information and controls must remain visible and usable.
 - Keep native document scrolling and anchor navigation.
@@ -81,7 +84,7 @@ Every visual element and interaction must serve this arc. Avoid unrelated naviga
 - [ ] Existing personal copy and facts remain intact.
 - [ ] No invented recipient photos, memories, or media are present.
 - [ ] Desktop and mobile layouts are intentionally composed.
-- [ ] Music is opt-in and does not rely on autoplay.
+- [ ] YouTube starts muted automatically when the visitor opens the letter; playback controls remain available to enable sound.
 - [ ] Keyboard, focus, touch, and reduced-motion states are usable.
 - [ ] Static export remains compatible.
 - [ ] Browser review is completed before claiming visual correctness.
