@@ -66,3 +66,7 @@ When a vendor changes its discovery rules, verify the current official documenta
 - [Cursor project rules](https://docs.cursor.com/context/rules)
 - [Devin Desktop rules and AGENTS.md support](https://docs.devin.ai/desktop/devin-desktop-faq)
 - [Devin CLI rules, `.devin/rules/`, and `trigger` frontmatter](https://docs.devin.ai/cli/extensibility/rules)
+
+## Multi-agent role mapping
+
+The [Multi-Agent Orchestration contract](ORCHESTRATION.md) defines coordination and handoffs; adapters do not create separate policy. Claude Code is the orchestrator when the product owner assigns it that role. Gemini CLI, Codex, Copilot, Cursor, Devin, Cline, Junie, Kiro, and Aider are workers when delegated a bounded task; their actual capabilities depend on the active client. The user remains Product Owner and final decision-maker. Every worker uses a written Task Brief and returns a Handoff Report. If direct dispatch is unavailable or unverified, Claude prepares a brief for the user to relay.

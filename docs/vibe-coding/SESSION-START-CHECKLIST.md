@@ -57,3 +57,7 @@ Use this checklist at the beginning of every AI-assisted coding session.
 ## End-of-session handoff
 
 Record current branch/commit, files changed, commands/results, failures/risks, Linear/GitHub references, and whether changes are merged/deployed. Never infer merge or deployment from a successful test.
+- [ ] Read ORCHESTRATION.md when the task involves delegation or multiple agents.
+- [ ] Confirm whether Claude is orchestrator and identify the product owner, assigned workers, and path ownership.
+- [ ] Provide each worker a bounded Task Brief and require a Handoff Report with exact commits and validation evidence.
+- [ ] Verify direct agent dispatch is actually available; otherwise prepare a brief for the user to relay.

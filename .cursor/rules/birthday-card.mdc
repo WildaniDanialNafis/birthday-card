@@ -10,3 +10,7 @@ alwaysApply: true
 Then follow every canonical document linked in `AGENTS.md`. Preserve the existing Birthday For Mas Yusfi product, copy, reveal sequence, candle interaction, YouTube behavior, visual identity, responsive behavior, and static-export contract unless the user explicitly authorizes a change.
 
 Do not invent personal media or messages, redesign without approval, add speculative architecture/dependencies, or claim unrun validation. Verify the branch and commit, use a task branch and PR, and never merge or deploy without explicit authorization.
+
+## Worker handoff
+
+When assigned a delegated task, follow [docs/vibe-coding/ORCHESTRATION.md](../../docs/vibe-coding/ORCHESTRATION.md) as a worker. Follow the Task Brief, respect file ownership and non-goals, and return a Handoff Report with exact commit, changed files, validation evidence, blockers, and risks. Do not merge or deploy.
