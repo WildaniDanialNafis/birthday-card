@@ -65,7 +65,7 @@ export function BirthdayExperience() {
   useEffect(() => {
     if (!opened) return;
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById("experience-title")?.focus({ preventScroll: true });
+      document.getElementById("letter-title")?.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [opened]);
@@ -91,8 +91,8 @@ export function BirthdayExperience() {
             onKeyDown={handleGateKeyDown}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="opening-screen__top">
               <span>SEBUAH SURAT KECIL</span>
@@ -114,7 +114,7 @@ export function BirthdayExperience() {
                 className="text-link opening-screen__button"
                 type="button"
                 onClick={() => setOpened(true)}
-                whileHover={shouldReduceMotion ? undefined : { x: 5 }}
+                whileHover={shouldReduceMotion ? undefined : { x: 3 }}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               >
                 {copy.opening.button}
@@ -124,7 +124,7 @@ export function BirthdayExperience() {
 
             <div className="opening-screen__bottom">
               <span>{copy.opening.signature}</span>
-              <span>01 — 03</span>
+              <span>BUAT MAS YUSFI</span>
             </div>
           </motion.section>
         )}
@@ -136,43 +136,16 @@ export function BirthdayExperience() {
         inert={!opened}
         initial={false}
         animate={opened ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.7, ease: "easeOut" }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
       >
-        <header className="masthead">
-          <a href="#top" className="masthead__wordmark font-display" aria-label={copy.header.ariaLabel}>
+        <header className="masthead" id="top">
+          <a href="#surat" className="masthead__wordmark font-display" aria-label={copy.header.ariaLabel}>
             buat <span>{birthday.name.toLowerCase()}</span>
           </a>
-          <span className="masthead__meta">{copy.header.date}</span>
+          <span className="masthead__meta">
+            {birthday.age} {copy.hero.ageLabel} · {copy.header.date}
+          </span>
         </header>
-
-        <section className="intro" id="top" aria-labelledby="experience-title">
-          <div className="intro__index">
-            <span>01</span>
-            <span className="intro__index-rule" />
-            <span>UNTUK MAS YUSFI</span>
-          </div>
-
-          <div className="intro__content">
-            <p className="eyebrow">{copy.hero.eyebrow}</p>
-            <h1 id="experience-title" tabIndex={-1}>
-              {copy.hero.headingLead}
-              <br />
-              <em>{copy.hero.headingSuffix} {birthday.name}.</em>
-            </h1>
-            <div className="intro__bottom">
-              <p>{copy.hero.description}</p>
-              <a className="text-link" href="#surat">
-                {copy.hero.button}
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="intro__age" aria-label={`${birthday.age} ${copy.hero.ageLabel}`}>
-            <span>{birthday.age}</span>
-            <small>{copy.hero.ageLabel}</small>
-          </div>
-        </section>
 
         <BirthdaySections opened={opened} />
 
