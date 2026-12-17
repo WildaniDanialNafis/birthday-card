@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.DS_Store
+*.log
+
+# Environment variables
+.env*
+!.env.example
+
+# Cloudflare local state
+.wrangler/
+
+# Local configuration
+*.local
+RECOVERY-SOURCE.txt
