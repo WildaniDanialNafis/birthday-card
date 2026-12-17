@@ -6,7 +6,7 @@ This file is the mandatory entry point for AI coding assistants and human contri
 
 - For GitHub-first work, verify `WildaniDanialNafis/birthday-card`, the requested base/task branch, current commit SHA, and any related pull request before editing.
 - Treat the current repository source and its committed history as authoritative. Do not silently substitute a downloaded production bundle, recovery archive, old local folder, or previous chat.
-- Read all canonical documents listed in section 7 before substantive coding.
+- Before any project action (including planning, browsing source, running commands, or editing), enumerate and read the complete contents of every project-owned Markdown file: `.md`, `.mdx`, and `.mdc`, including hidden agent-configuration directories. Exclude only generated/dependency/VCS directories such as `node_modules/`, `.next/`, `out/`, and `.git/`. Do not proceed until this full read is complete; repeat it after Markdown files change.
 - Inspect the actual implementation, callers, assets, package manifest, tests, and relevant installed Next.js documentation before changing code.
 - The README documents reconstruction history and product constraints; it is context, not proof that every implementation detail is identical to the original source.
 
@@ -67,6 +67,9 @@ Read these documents for every substantive coding task:
 - [Session Start Checklist](docs/vibe-coding/SESSION-START-CHECKLIST.md)
 - [AI Toolchain & Plugin Integrations](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md)
 - [Project Context](docs/vibe-coding/PROJECT-CONTEXT.md)
+- [AI Agent Instruction File Compatibility](docs/vibe-coding/AGENT-FILE-COMPATIBILITY.md)
+
+Agent-specific files such as `CLAUDE.md`, `GEMINI.md`, Cursor rules, Copilot instructions, and other adapters are compatibility entry points only. `AGENTS.md` and the canonical documents above remain the single source of truth.
 
 ---
 
