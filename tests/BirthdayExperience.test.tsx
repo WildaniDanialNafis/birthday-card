@@ -33,9 +33,11 @@ describe("BirthdayExperience opening gate", () => {
       callback(0);
       return 1;
     });
+    document.documentElement.dataset.inputMode = "keyboard";
     render(<BirthdayExperience />);
 
     const gate = screen.getByRole("dialog");
+    expect(document.documentElement.dataset.inputMode).toBe("pointer");
     const openButton = screen.getByRole("button", { name: "Buka" });
     expect(gate).toHaveFocus();
     expect(gate).toHaveAttribute("aria-modal", "true");
@@ -52,6 +54,7 @@ describe("BirthdayExperience opening gate", () => {
 
     expect(document.querySelector("main")).toHaveAttribute("aria-hidden", "false");
     expect(document.querySelector("#hero-title")).toHaveFocus();
+    expect(document.documentElement.dataset.inputMode).toBe("keyboard");
   });
 
   it("wraps keyboard focus within the closed opening gate", () => {
