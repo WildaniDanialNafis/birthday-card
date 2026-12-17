@@ -1,7 +1,7 @@
 # Birthday Card — AI Toolchain & Plugin Integrations
 
-Last verified: **2026-12-17**  
-Repository: https://github.com/WildaniDanialNafis/birthday-card  
+Last verified: **2026-12-17**
+Repository: https://github.com/WildaniDanialNafis/birthday-card
 Linear project: https://linear.app/wildaninafis/project/birthday-card-agent-workflow-and-integrations-8b41962693d0
 
 This document records agent-side development tools. It does not describe dependencies required by the Birthday Card website.
@@ -41,8 +41,8 @@ The repository maintains compatibility entry points for commonly used coding age
 
 ### Linear
 
-Workspace: wildaninafis  
-Team: WIL  
+Workspace: wildaninafis
+Team: WIL
 Project: [Birthday Card — Agent Workflow & Integrations](https://linear.app/wildaninafis/project/birthday-card-agent-workflow-and-integrations-8b41962693d0)
 
 - Search for an existing issue before creating a new one.
