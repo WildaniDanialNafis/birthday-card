@@ -1,0 +1,4 @@
+# Keep repository conventions in the read-only context for Aider.
+read:
+  - AGENTS.md
+  - CONVENTIONS.md
