@@ -157,12 +157,14 @@ export function BirthdayExperience() {
         ) => {
           if (!target || !animated) return;
 
-          const onEnter = contextSafe(() => {
+          const animateEnter = () => {
             gsap.to(animated, { ...enterVars, overwrite: "auto" });
-          });
-          const onLeave = contextSafe(() => {
+          };
+          const animateLeave = () => {
             gsap.to(animated, { ...leaveVars, overwrite: "auto" });
-          });
+          };
+          const onEnter = contextSafe?.(animateEnter) ?? animateEnter;
+          const onLeave = contextSafe?.(animateLeave) ?? animateLeave;
 
           target.addEventListener("pointerenter", onEnter);
           target.addEventListener("pointerleave", onLeave);
