@@ -72,6 +72,7 @@ export function BirthdayExperience() {
     gate.focus({ preventScroll: true });
 
     const root = document.documentElement;
+    const previousInputMode = root.dataset.inputMode;
     root.dataset.inputMode = "pointer";
     const onTabMode = (event: KeyboardEvent) => {
       if (event.key === "Tab") root.dataset.inputMode = "keyboard";
@@ -112,6 +113,11 @@ export function BirthdayExperience() {
       window.removeEventListener("keydown", onTabMode);
       window.removeEventListener("keydown", onTrapFocus);
       window.removeEventListener("pointerdown", onPointerMode);
+      if (previousInputMode === undefined) {
+        delete root.dataset.inputMode;
+      } else {
+        root.dataset.inputMode = previousInputMode;
+      }
     };
   }, [opened]);
 
