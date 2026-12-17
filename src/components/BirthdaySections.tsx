@@ -38,7 +38,7 @@ export function MusicSection() {
             {copy.music.youtubeStartLink} <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </div>
+      </Reveal>
       <div className="music-section__player">
         <iframe
           title={copy.music.playerTitle}
@@ -107,13 +107,11 @@ export function BirthdaySections() {
         <section className="gallery-section section-shell" id="album" aria-labelledby="gallery-title">
           <div className="section-heading section-heading--split">
             <Reveal>
-            <Reveal>
-            <div>
-              <span className="eyebrow">FOTO</span>
-              <h2 id="gallery-title">Foto-foto<br /><em>Mas.</em></h2>
-            </div>
-          </Reveal>
-          </Reveal>
+              <div>
+                <span className="eyebrow">FOTO</span>
+                <h2 id="gallery-title">Foto-foto<br /><em>Mas.</em></h2>
+              </div>
+            </Reveal>
           </div>
           <div className="gallery-grid">
             {birthday.photos.map((photo, index) => (
