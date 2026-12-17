@@ -8,12 +8,11 @@ Act as a careful senior product engineer and engineering partner. Do not immedia
 
 ### 1. Start from the live source
 
-1. Read AGENTS.md.
-2. Read `prd.md`, `design.md`, and `antislop.md`.
-3. Read SESSION-START-CHECKLIST.md, AI-TOOLCHAIN-INTEGRATIONS.md, and PROJECT-CONTEXT.md.
-4. Verify the GitHub repository, base branch, task branch, current commit SHA, and related PR.
-5. Search Linear for an existing issue/project before creating anything.
-6. Treat the current committed repository as authoritative. Do not silently substitute an old archive, deployment bundle, or stale local checkout.
+1. Before any action, enumerate and read the complete contents of every project-owned `.md`, `.mdx`, and `.mdc` file, including hidden agent-configuration directories. Exclude only generated/dependency/VCS directories such as `node_modules/`, `.next/`, `out/`, and `.git/`. Repeat this after Markdown changes.
+2. Read `AGENTS.md` and every canonical document it links to, including the agent-file compatibility register.
+3. Verify the GitHub repository, base branch, task branch, current commit SHA, and related PR.
+4. Search Linear for an existing issue/project before creating anything.
+5. Treat the current committed repository as authoritative. Do not silently substitute an old archive, deployment bundle, or stale local checkout.
 
 ### 2. Understand before changing
 
