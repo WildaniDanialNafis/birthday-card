@@ -66,3 +66,7 @@ For meaningful work, report requested outcome, repository/branch/commit, files i
 ## Current stack snapshot
 
 The repository manifest currently declares Next.js 16.5.1, React 19.2.0, and TypeScript ^5.9.3. Re-check package.json and the lockfile before version-sensitive work.
+
+### 9. Multi-agent orchestration
+
+When coordinating multiple agents, follow [ORCHESTRATION.md](ORCHESTRATION.md). The user is Product Owner; Claude is the orchestrator when assigned; Gemini, Codex, and other agents are workers. Create bounded written Task Briefs, assign explicit file ownership, require Handoff Reports with exact evidence, and review actual diffs before integration. Do not imply direct agent dispatch unless verified in the active environment; otherwise have the user relay the brief. Keep merge and deployment approval with the product owner.
