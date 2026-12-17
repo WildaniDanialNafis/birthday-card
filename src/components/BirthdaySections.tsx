@@ -11,7 +11,7 @@ export function MusicSection() {
   const embedUrl = new URL(birthday.music.youtubeEmbed);
   embedUrl.searchParams.set("start", "0");
   embedUrl.searchParams.set("playsinline", "1");
-  embedUrl.searchParams.set("autoplay", "1");
+  embedUrl.searchParams.set("autoplay", "0");
 
   return (
     <section className="music-section section-shell" aria-label={copy.music.eyebrow}>
@@ -43,7 +43,7 @@ export function MusicSection() {
         <iframe
           title={copy.music.playerTitle}
           src={embedUrl.toString()}
-          loading="eager"
+          loading="lazy"
           allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
