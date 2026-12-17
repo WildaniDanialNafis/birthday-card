@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { birthday } from "@/data/birthday";
 import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 import { celebrate } from "@/components/celebrate";
 
 const copy = birthday.copy;
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type BodyStyles = {
   overflow: string;
@@ -21,7 +26,182 @@ export function BirthdayExperience() {
   const [opened, setOpened] = useState(false);
   const [closing, setClosing] = useState(false);
   const gateRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLElement>(null);
   const timerRef = useRef<number | null>(null);
+
+  useGSAP((_, contextSafe) => {
+    if (!opened || !pageRef.current) return;
+
+    const media = gsap.matchMedia();
+    media.add(
+      {
+        isMobile: "(max-width: 680px)",
+        reduceMotion: "(prefers-reduced-motion: reduce)",
+      },
+      ({ conditions }) => {
+        if (conditions?.reduceMotion || !pageRef.current) return;
+
+        const page = pageRef.current;
+        const isMobile = Boolean(conditions?.isMobile);
+        const revealElements = gsap.utils.toArray<HTMLElement>("[data-reveal]", page);
+
+        revealElements.forEach((element) => {
+          const variant = element.dataset.reveal;
+          const delay = Number(element.dataset.revealDelay ?? 0);
+          const from: gsap.TweenVars = {
+            autoAlpha: 0,
+            y: isMobile ? 20 : 32,
+          };
+
+          if (variant === "slide-left") {
+            from.x = isMobile ? -18 : -30;
+            from.y = 10;
+          } else if (variant === "letter") {
+            from.y = isMobile ? 24 : 38;
+            from.rotationX = 3;
+            from.transformPerspective = 900;
+            from.scale = 0.985;
+          } else if (variant === "wish") {
+            from.x = isMobile ? 16 : 26;
+            from.y = 8;
+          } else if (variant === "closing") {
+            from.y = isMobile ? 26 : 38;
+            from.scale = 0.965;
+          }
+
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: element,
+              start: isMobile ? "top 92%" : "top 87%",
+              end: "bottom 10%",
+              toggleActions: "play reverse play reverse",
+              invalidateOnRefresh: true,
+            },
+          });
+
+          timeline.fromTo(element, from, {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            rotationX: 0,
+            scale: 1,
+            duration: isMobile ? 0.68 : 0.86,
+            delay,
+            ease: "power3.out",
+          });
+
+          if (variant === "letter") {
+            const letterParts = Array.from(element.querySelectorAll<HTMLElement>(".letter > *"));
+            if (letterParts.length > 0) {
+              timeline.fromTo(
+                letterParts,
+                { autoAlpha: 0, y: 13 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.52,
+                  stagger: 0.065,
+                  ease: "power2.out",
+                },
+                "-=0.34",
+              );
+            }
+          }
+
+          if (variant === "closing") {
+            const ornament = element.querySelector<HTMLElement>(".closing-card__ornament");
+            if (ornament) {
+              timeline.fromTo(
+                ornament,
+                { rotation: -18, scale: 0.72 },
+                { rotation: 0, scale: 1, duration: 0.78, ease: "back.out(1.6)" },
+                "<+0.12",
+              );
+            }
+          }
+        });
+
+        const hero = page.querySelector<HTMLElement>(".hero");
+        const heroCopy = page.querySelector<HTMLElement>(".hero__copy");
+        const heroVisual = page.querySelector<HTMLElement>(".hero__visual");
+        if (hero && heroCopy && heroVisual) {
+          const scrollTrigger = {
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.75,
+            invalidateOnRefresh: true,
+          };
+
+          gsap.to(heroCopy, {
+            yPercent: isMobile ? -3 : -7,
+            opacity: isMobile ? 0.92 : 0.8,
+            ease: "none",
+            scrollTrigger,
+          });
+          gsap.to(heroVisual, {
+            yPercent: isMobile ? -5 : -12,
+            scale: isMobile ? 0.985 : 0.95,
+            opacity: isMobile ? 0.92 : 0.78,
+            ease: "none",
+            scrollTrigger,
+          });
+        }
+
+        const hoverCleanups: Array<() => void> = [];
+        const bindHover = (
+          target: HTMLElement | null,
+          animated: HTMLElement | null,
+          enterVars: gsap.TweenVars,
+          leaveVars: gsap.TweenVars,
+        ) => {
+          if (!target || !animated) return;
+
+          const onEnter = contextSafe(() => {
+            gsap.to(animated, { ...enterVars, overwrite: "auto" });
+          });
+          const onLeave = contextSafe(() => {
+            gsap.to(animated, { ...leaveVars, overwrite: "auto" });
+          });
+
+          target.addEventListener("pointerenter", onEnter);
+          target.addEventListener("pointerleave", onLeave);
+          hoverCleanups.push(() => {
+            target.removeEventListener("pointerenter", onEnter);
+            target.removeEventListener("pointerleave", onLeave);
+          });
+        };
+
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          page.querySelectorAll<HTMLElement>(".wish-item").forEach((item) => {
+            bindHover(
+              item,
+              item.querySelector<HTMLElement>(".wish-item__mark"),
+              { x: 4, rotation: 45, scale: 1.08, duration: 0.28, ease: "power2.out" },
+              { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power2.out" },
+            );
+          });
+
+          const candleButton = page.querySelector<HTMLElement>(".closing-card__button");
+          bindHover(
+            candleButton,
+            candleButton?.querySelector<HTMLElement>("[aria-hidden='true']") ?? null,
+            { rotation: 45, scale: 1.12, duration: 0.32, ease: "back.out(2)" },
+            { rotation: 0, scale: 1, duration: 0.28, ease: "power2.out" },
+          );
+        }
+
+        return () => hoverCleanups.forEach((cleanup) => cleanup());
+      },
+    );
+
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      window.cancelAnimationFrame(refreshFrame);
+      media.revert();
+    };
+  }, { scope: pageRef, dependencies: [opened], revertOnUpdate: true });
+
 
   useEffect(() => {
     if (opened) return;
@@ -172,7 +352,7 @@ export function BirthdayExperience() {
         </div>
       )}
 
-      <main className="birthday-page" aria-hidden={!opened} inert={!opened}>
+      <main ref={pageRef} className="birthday-page" aria-hidden={!opened} inert={!opened}>
         <div className="page-grain" aria-hidden="true" />
         <header className="site-topline">
           <a className="wordmark" href="#top" aria-label={copy.header.ariaLabel}>
