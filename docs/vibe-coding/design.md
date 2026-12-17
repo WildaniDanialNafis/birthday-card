@@ -15,13 +15,14 @@ The original React source was unavailable and the current project was reconstruc
 
 ## 2. Experience concept
 
-The experience is one continuous personal message with three movements:
+The experience is one continuous personal message, not a sequence of landing-page sections.
 
-1. **Open** — a quiet invitation addressed directly to Mas Yusfi.
-2. **Read** — the existing letter is the emotional and visual center. Music is optional accompaniment. Existing wishes support the letter rather than competing as separate feature cards.
-3. **Close** — the candle is the final deliberate gesture, followed by the existing closing note and signature.
+1. **Open** — one quiet invitation addressed directly to Mas Yusfi. This is the only opening/hero screen.
+2. **Read** — activating the invitation reveals the letter itself immediately. Do not insert a second greeting, hero, splash screen, or duplicate call to action between the invitation and the letter. The letter is the page's primary structure and visual center.
+3. **Reflect** — the existing wishes follow naturally as a short continuation of the letter, not as a feature list or a separate product module.
+4. **Close** — the candle is the final deliberate gesture, followed by the existing closing note and signature.
 
-Every visual element and interaction must serve this arc. Avoid unrelated navigation, generic dashboard patterns, stock imagery, decorative card grids, or sections added only to lengthen the page.
+The opening gate is an interaction boundary, not a numbered content section. Numbering, if used, must describe actual reading order and must not imply fake steps. Every visual element and interaction must serve the personal message. Avoid duplicate greetings, generic landing-page heroes, unrelated navigation, dashboard patterns, stock imagery, decorative card grids, and sections added only to lengthen the page.
 
 ## 3. Visual language
 
@@ -54,8 +55,8 @@ Every visual element and interaction must serve this arc. Avoid unrelated naviga
 ## 6. Interaction and motion
 
 - The opening invitation must be keyboard-operable and trap focus while modal.
-- The letter should be immediately readable; motion must not delay or gate access to the text.
-- Music begins automatically when the visitor opens the letter. Request muted autoplay for browser-policy compatibility; keep YouTube controls visible so the visitor can enable sound. Do not claim audible autoplay is guaranteed.
+- The letter should be immediately readable after the single opening action; motion must not delay or gate access to the text.
+- Mount the YouTube player when the invitation is opened and request `autoplay=1` with `mute=1` for browser-policy compatibility. Keep player controls visible so the visitor can enable sound. Audible autoplay is not guaranteed and must never be represented as guaranteed.
 - The candle action is one-shot. Its state must be communicated in text and not only through animation or color.
 - Respect `prefers-reduced-motion`; essential information and controls must remain visible and usable.
 - Keep native document scrolling and anchor navigation.
@@ -79,7 +80,9 @@ Every visual element and interaction must serve this arc. Avoid unrelated naviga
 ## 9. Visual acceptance checklist
 
 - [ ] The letter is the visual center of the experience.
-- [ ] The opening, reading, and closing movements feel like one coherent message.
+- [ ] The single opening invitation leads directly into the letter without a second hero or duplicate greeting.
+- [ ] The letter, wishes, and closing gesture feel like one coherent personal message.
+- [ ] Any numbering reflects actual reading order; the opening gate is not counted as a content section.
 - [ ] The composition does not resemble a generic collection of birthday cards.
 - [ ] Existing personal copy and facts remain intact.
 - [ ] No invented recipient photos, memories, or media are present.
