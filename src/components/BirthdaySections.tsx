@@ -1,19 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { birthday } from "@/data/birthday";
 
 const copy = birthday.copy;
 
-export function BirthdaySections() {
-  const [musicOpen, setMusicOpen] = useState(false);
+type BirthdaySectionsProps = {
+  opened: boolean;
+};
+
+export function BirthdaySections({ opened }: BirthdaySectionsProps) {
   const [candleBlown, setCandleBlown] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const embedUrl = new URL(birthday.music.youtubeEmbed);
   embedUrl.searchParams.set("playsinline", "1");
-  embedUrl.searchParams.delete("autoplay");
+  embedUrl.searchParams.set("autoplay", "1");
+  embedUrl.searchParams.set("mute", "1");
+  embedUrl.searchParams.set("controls", "1");
 
   return (
     <>
@@ -70,48 +75,31 @@ export function BirthdaySections() {
             <span className="eyebrow">{copy.music.eyebrow}</span>
             <p className="music-note__title">{birthday.music.title}</p>
             <span className="music-note__artist">{birthday.music.artist}</span>
+            <span className="music-note__status" role="status">
+              {opened ? "Diputar otomatis · suara dapat diaktifkan di pemutar" : "Musik dimulai saat surat dibuka"}
+            </span>
           </div>
           <div className="music-note__actions">
-            <button
-              className="text-link"
-              type="button"
-              aria-expanded={musicOpen}
-              aria-controls="music-player"
-              onClick={() => setMusicOpen((current) => !current)}
-            >
-              {musicOpen ? "Tutup pemutar" : "Dengarkan lagu"}
-              <span aria-hidden="true">{musicOpen ? "−" : "↗"}</span>
-            </button>
             <a href={birthday.music.youtubeUrl} target="_blank" rel="noopener noreferrer">
-              YouTube
+              Buka di YouTube <span aria-hidden="true">↗</span>
             </a>
             <a href={birthday.music.spotifyUrl} target="_blank" rel="noopener noreferrer">
-              Spotify
+              Spotify <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
-        <AnimatePresence initial={false}>
-          {musicOpen && (
-            <motion.div
-              id="music-player"
-              className="music-player"
-              initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
-            >
-              <iframe
-                title={copy.music.playerTitle}
-                src={embedUrl.toString()}
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {opened && (
+          <div className="music-player" aria-label="Pemutar musik YouTube">
+            <iframe
+              title={copy.music.playerTitle}
+              src={embedUrl.toString()}
+              allow="autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        )}
       </section>
 
       <section className="wishes-section" aria-labelledby="wishes-title">
