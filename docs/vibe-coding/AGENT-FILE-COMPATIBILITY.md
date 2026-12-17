@@ -64,3 +64,4 @@ When a vendor changes its discovery rules, verify the current official documenta
 - [Junie guidelines and memory](https://junie.jetbrains.com/docs/guidelines-and-memory.html)
 - [Aider conventions](https://aider.chat/docs/usage/conventions.html)
 - [Cursor project rules](https://docs.cursor.com/context/rules)
+- [Devin Desktop rules and AGENTS.md support](https://docs.devin.ai/desktop/devin-desktop-faq)
