@@ -1,39 +1,40 @@
-# Birthday For Mas Yusfi — reconstructed project
+# Birthday For Mas Yusfi — V2
 
-Project Next.js hasil rekonstruksi dari deployment Cloudflare Pages `55908762` dan pemeriksaan silang deployment `eda72cca`.
+A personal birthday experience from Nafis for Mas Yusfi, built with Next.js and exported as a static site.
 
-## Menjalankan lokal
+## V2 experience
+
+- A redesigned opening invitation and editorial birthday-card hero.
+- A sticky, keyboard-accessible section navigation.
+- A more expressive letter, listening moment, wishes list, and closing interaction.
+- A cohesive midnight-plum, warm-paper, and soft-brass visual system.
+- Responsive layouts for small phones through desktop screens.
+- Reduced-motion support and visible keyboard focus states.
+- One-shot candle interaction with a clear disabled state after activation.
+
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Buka `http://localhost:3000`.
-
-## Pemeriksaan dan build
+## Validation
 
 ```bash
+npm test
 npm run typecheck
 npm run build
 ```
 
-Project memakai Next.js static export. Hasil produksi akan berada di folder `out/`.
+The production build is a static export in `out/`.
 
-## Deploy ke Cloudflare Pages
-
-Setelah build berhasil:
+## Deploy to Cloudflare Pages
 
 ```bash
 npx wrangler pages deploy out --project-name birthday-for-mas-yusfi
 ```
 
-## Catatan recovery
+## Personal content and assets
 
-- Source TypeScript/React asli tidak tersedia di Cloudflare deployment. Komponen dan konfigurasi di project ini direkonstruksi dari HTML SSR, JavaScript bundle, CSS, dan aset yang berhasil diunduh. Ini bukan salinan byte-per-byte source asli.
-- Deployment `55908762` dipakai sebagai basis utama karena stylesheet-nya memuat penyempurnaan tambahan dibanding `eda72cca`.
-- Gaya, layout, warna gelap dengan aksen oranye, font Cormorant Garamond lokal, teks, susunan bagian, opening gate, interaksi tombol lilin, serta player YouTube dipulihkan berdasarkan bundle produksi.
-- Galeri tidak ditampilkan karena konfigurasi deployment yang berhasil dipulihkan berisi `photos: []`. File `placeholder-w900.webp` disimpan hanya sebagai aset recovery; file itu bukan foto Mas Yusfi.
-- Teacher Corner tidak direkonstruksi karena deployment Yusfi tidak merender bagian tersebut.
-- Pemutaran YouTube membutuhkan koneksi internet dan dapat tunduk pada kebijakan autoplay browser.
-# birthday-card
+Personal copy, birthday details, wishes, and media references remain in `src/data/birthday.ts`. The photo gallery remains hidden while no approved personal photos are configured. No stock or placeholder image is presented as Mas Yusfi.

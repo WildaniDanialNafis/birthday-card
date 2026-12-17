@@ -125,7 +125,7 @@ export function BirthdaySections() {
         </section>
       )}
 
-      <section className="wishes-section section-shell" aria-labelledby="wishes-title">
+      <section className="wishes-section section-shell" id="doa" aria-labelledby="wishes-title">
         <Reveal className="wishes-section__intro">
           <span className="eyebrow">{copy.wishes.eyebrow}</span>
           <h2 id="wishes-title">
@@ -148,7 +148,7 @@ export function BirthdaySections() {
         </div>
       </section>
 
-      <section className="closing-section section-shell" aria-labelledby="closing-title">
+      <section className="closing-section section-shell" id="penutup" aria-labelledby="closing-title">
         <Reveal className="closing-card">
           <div className="closing-card__ornament" aria-hidden="true">✦</div>
           <span className="eyebrow">{copy.closing.eyebrow}</span>
@@ -158,7 +158,13 @@ export function BirthdaySections() {
             <em>{copy.closing.heading[1]}</em>
           </h2>
           <p id="closing-note">{birthday.closing}</p>
-          <button className="button button--primary closing-card__button" type="button" onClick={blowCandle}>
+          <button
+            className="button button--primary closing-card__button"
+            type="button"
+            onClick={blowCandle}
+            disabled={surpriseShown}
+            aria-pressed={surpriseShown}
+          >
             {copy.closing.button} <span aria-hidden="true">✧</span>
           </button>
           {surpriseShown && (

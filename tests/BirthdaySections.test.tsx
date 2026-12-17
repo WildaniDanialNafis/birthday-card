@@ -16,6 +16,8 @@ describe("BirthdaySections candle interaction", () => {
     fireEvent.click(button);
 
     expect(screen.getByRole("status")).toHaveTextContent(/impian/i);
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-pressed", "true");
     expect(celebrate).toHaveBeenCalledOnce();
   });
 });

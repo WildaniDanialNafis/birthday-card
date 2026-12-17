@@ -178,6 +178,11 @@ export function BirthdayExperience() {
           <a className="wordmark" href="#top" aria-label={copy.header.ariaLabel}>
             {copy.header.brand} <span>{birthday.name.toLowerCase()}.</span>
           </a>
+          <nav className="site-topline__nav" aria-label="Navigasi halaman">
+            <a href="#pesan">Surat</a>
+            <a href="#doa">Doa</a>
+            <a href="#penutup">Penutup</a>
+          </nav>
           <span className="site-topline__date">{copy.header.date}</span>
         </header>
 
