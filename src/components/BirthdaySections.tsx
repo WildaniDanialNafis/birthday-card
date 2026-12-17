@@ -15,7 +15,7 @@ export function MusicSection() {
 
   return (
     <section className="music-section section-shell" aria-label={copy.music.eyebrow}>
-      <Reveal className="music-section__copy">
+      <Reveal className="music-section__copy" variant="slide-left">
         <span className="eyebrow">{copy.music.eyebrow}</span>
         <p className="music-section__track">{birthday.music.title}</p>
         <span className="music-section__artist">{birthday.music.artist}</span>
@@ -83,7 +83,7 @@ export function BirthdaySections() {
             <em>{copy.message.heading[1]}</em>
           </h2>
         </Reveal>
-        <Reveal className="letter-wrap">
+        <Reveal className="letter-wrap" variant="letter">
           <article className="letter" aria-label={copy.message.eyebrow}>
             <div className="letter__topline">
               <span>{copy.message.date}</span>
@@ -138,7 +138,7 @@ export function BirthdaySections() {
         </Reveal>
         <div className="wish-list">
           {birthday.wishes.map((wish, index) => (
-            <Reveal className={`wish-item wish-item--${index + 1}`} key={wish.title}>
+            <Reveal className={`wish-item wish-item--${index + 1}`} variant="wish" delay={index * 0.075} key={wish.title}>
               <span className="wish-item__number">{String(index + 1).padStart(2, "0")}</span>
               <div className="wish-item__content">
                 <h3>{wish.title}</h3>
@@ -151,7 +151,7 @@ export function BirthdaySections() {
       </section>
 
       <section className="closing-section section-shell" aria-labelledby="closing-title">
-        <Reveal className="closing-card">
+        <Reveal className="closing-card" variant="closing">
           <div className="closing-card__ornament" aria-hidden="true">✦</div>
           <span className="eyebrow">{copy.closing.eyebrow}</span>
           <h2 id="closing-title">
