@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Selamat Ulang Tahun, Mas Yusfi",
-  description: "Semangat terus, Mas. Ada surat kecil dari Nafis.",
+  description: "Sebuah surat kecil dari Nafis untuk Mas Yusfi.",
   applicationName: "Birthday For Mas Yusfi",
   referrer: "strict-origin-when-cross-origin",
   creator: "Nafis",
@@ -14,14 +14,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Selamat Ulang Tahun, Mas Yusfi",
-    description: "Semangat terus, Mas. Ada surat kecil dari Nafis.",
+    description: "Sebuah surat kecil dari Nafis untuk Mas Yusfi.",
     locale: "id_ID",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Selamat Ulang Tahun, Mas Yusfi",
-    description: "Semangat terus, Mas. Ada surat kecil dari Nafis.",
+    description: "Sebuah surat kecil dari Nafis untuk Mas Yusfi.",
   },
   icons: { icon: "/icon.svg", shortcut: "/icon.svg" },
 };
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#121212",
-  colorScheme: "dark",
+  themeColor: "#f4f0e8",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
