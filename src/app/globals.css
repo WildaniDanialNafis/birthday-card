@@ -2096,11 +2096,19 @@ body {
   border-width: 0 1px 1px 0;
 }
 .opening-gate__content {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
   width: min(720px, 100%);
   padding: clamp(18px, 4vw, 48px);
   animation: v2-gate-in .9s cubic-bezier(.2,.8,.2,1) both;
 }
-.opening-gate__copy-column { max-width: 620px; }
+.opening-gate__copy-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 620px;
+}
 .opening-gate__hello {
   color: #d6b4d8;
   margin-top: 34px;
