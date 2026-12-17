@@ -9,6 +9,7 @@ import { celebrate } from "@/components/celebrate";
 const copy = birthday.copy;
 
 export function MusicSection() {
+  const shouldReduceMotion = useReducedMotion();
   const embedUrl = new URL(birthday.music.youtubeEmbed);
   embedUrl.searchParams.set("start", "0");
   embedUrl.searchParams.set("playsinline", "1");
