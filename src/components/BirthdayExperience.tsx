@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { birthday } from "@/data/birthday";
 import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 import { celebrate } from "@/components/celebrate";
+import { Reveal } from "@/components/Reveal";
 
 const copy = birthday.copy;
 
@@ -182,7 +183,7 @@ export function BirthdayExperience() {
         </header>
 
         <section className="hero section-shell" id="top" aria-labelledby="hero-title">
-          <div className="hero__copy">
+          <Reveal className="hero__copy">
             <span className="eyebrow hero__eyebrow">{copy.hero.eyebrow}</span>
             <p className="hero__intro">{birthday.petName},</p>
             <h1 id="hero-title" tabIndex={-1}>
@@ -201,9 +202,9 @@ export function BirthdayExperience() {
               </span>
             </div>
             <span className="hero__script">{copy.hero.script}</span>
-          </div>
+          </Reveal>
 
-          <div className="hero__visual">
+          <Reveal className="hero__visual">
             <div className="hero__photo-backdrop" aria-hidden="true" />
             <figure className="hero__card">
               <span className="hero__card-age">{birthday.age}</span>
@@ -213,7 +214,7 @@ export function BirthdayExperience() {
             </figure>
             <span className="hero__flower hero__flower--one" aria-hidden="true">✦</span>
             <span className="hero__flower hero__flower--two" aria-hidden="true">✶</span>
-          </div>
+          </Reveal>
 
           <a href="#pesan" className="scroll-cue">
             <span aria-hidden="true" />
