@@ -32,7 +32,7 @@ export function BirthdayExperience() {
   });
   const heroCopyY = useTransform(scrollYProgress, [0, 1], [0, -54]);
   const heroVisualY = useTransform(scrollYProgress, [0, 1], [0, 108]);
-  const heroVisualRotate = useTransform(scrollYProgress, [0, 1], [0, 3]);
+  const heroVisualRotate = useTransform(scrollYProgress, [0, 1], [4, 7]);
 
   useEffect(() => {
     if (opened) return;
@@ -179,14 +179,17 @@ export function BirthdayExperience() {
                 <em>{copy.opening.title[1]}</em>
               </h1>
               <p className="opening-gate__copy" id="opening-description">{copy.opening.text}</p>
-              <button
+              <motion.button
                 className="button button--primary opening-gate__button"
+                whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.025 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 320, damping: 18 }}
                 type="button"
                 onClick={openGift}
                 disabled={closing}
               >
                 {copy.opening.button} <span aria-hidden="true">↗</span>
-              </button>
+              </motion.button>
               <span className="opening-gate__signature">{copy.opening.signature}</span>
             </div>
           </div>
