@@ -26,7 +26,7 @@ The current package.json declares:
 - Motion 15.0.3
 - Tailwind CSS 4.3.5
 - @tailwindcss/postcss 4.3.5
-- PostCSS 8.5.6
+- PostCSS 8.5.35
 - TypeScript ^5.9.3
 
 Tailwind is used for utility styling and CSS-first theme tokens; Motion is used for purposeful client-side transitions. Keep these libraries version-aligned with package.json and package-lock.json.
