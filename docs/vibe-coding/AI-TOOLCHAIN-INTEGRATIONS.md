@@ -12,7 +12,13 @@ GitHub, Linear, Context7, Superpowers, Figma, and OpenAI Developers are assistan
 
 A tool is usable in a session only when its relevant action/skill is exposed and, where appropriate, a call succeeds. Re-check availability; this table is not a permanent guarantee.
 
-## 2. Integration register
+## 2. Agent instruction-file adapters
+
+The repository maintains compatibility entry points for commonly used coding agents. See [AGENT-FILE-COMPATIBILITY.md](AGENT-FILE-COMPATIBILITY.md) for the complete path map and vendor documentation.
+
+`AGENTS.md` and the canonical documents in this directory remain the only source of project policy. Adapter files must stay concise and point back to the canonical contract. Every agent must read all project-owned `.md`, `.mdx`, and `.mdc` files in full before taking action.
+
+## 3. Integration register
 
 | Tool | Verified state in this setup | Role | Usage rule |
 |---|---|---|---|
@@ -23,7 +29,7 @@ A tool is usable in a session only when its relevant action/skill is exposed and
 | Figma | Conditional; use when a concrete Figma file/spec is identified and required actions are available | Design source and design-to-code context | Read the relevant mandatory Figma skill before acting. Do not invent file IDs. |
 | OpenAI Developers | Plugin directory reported installed/enabled; dedicated developer-docs action was not confirmed callable in this setup | OpenAI API/SDK/model/agent docs | Use only after a dedicated documentation action is exposed and verified. Platform key setup is not a docs-search substitute. |
 
-## 3. Canonical workflow
+## 4. Canonical workflow
 
 ### GitHub
 1. Confirm repository, base branch, task branch, current commit SHA, and related PR.
@@ -65,7 +71,7 @@ Use only for an explicitly identified design file/spec/component. Read the relev
 
 Use only for OpenAI API/SDK/agent tasks and only when the dedicated documentation action is actually callable. Never expose keys or credentials. Keep any future API key server-side in an approved secret store, not browser code or Markdown.
 
-## 4. Permission and safety boundaries
+## 5. Permission and safety boundaries
 
 - A connected account does not authorize production writes, secret changes, merges, or deployment.
 - Never print or commit passwords, API keys, OAuth tokens, private SSH keys, or recovery codes.
@@ -73,6 +79,6 @@ Use only for OpenAI API/SDK/agent tasks and only when the dedicated documentatio
 - Do not add agent-side tools as application runtime dependencies.
 - Prefer least-privilege access and ask before destructive or irreversible actions.
 
-## 5. Updating this register
+## 6. Updating this register
 
 When a connector is installed, removed, or its permissions materially change, re-check it in the current session, update the state/date based on actual evidence, document only verified capabilities, and never store credentials here.
