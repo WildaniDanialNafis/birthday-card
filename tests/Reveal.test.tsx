@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Reveal } from "@/components/Reveal";
 
@@ -18,7 +19,9 @@ describe("Reveal", () => {
     const content = screen.getByTestId("content").parentElement;
     expect(content).toHaveClass("reveal--pending");
 
-    callback?.([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+    act(() => {
+      callback?.([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+    });
     await waitFor(() => expect(content).toHaveClass("reveal--visible"));
     expect(disconnect).toHaveBeenCalledOnce();
   });
