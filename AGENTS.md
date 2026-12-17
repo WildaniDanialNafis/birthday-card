@@ -6,13 +6,14 @@ This file is the mandatory entry point for AI coding assistants and human contri
 
 - For GitHub-first work, verify `WildaniDanialNafis/birthday-card`, the requested base/task branch, current commit SHA, and any related pull request before editing.
 - Treat the current repository source and its committed history as authoritative. Do not silently substitute a downloaded production bundle, recovery archive, old local folder, or previous chat.
-- Read `docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md`, `SESSION-START-CHECKLIST.md`, `AI-TOOLCHAIN-INTEGRATIONS.md`, and `PROJECT-CONTEXT.md` before substantive coding.
+- Read all canonical documents listed in section 7 before substantive coding.
 - Inspect the actual implementation, callers, assets, package manifest, tests, and relevant installed Next.js documentation before changing code.
 - The README documents reconstruction history and product constraints; it is context, not proof that every implementation detail is identical to the original source.
 
 ## 2. Product preservation rules
 
 - Preserve the existing Birthday Card experience unless the user explicitly requests a product or design change.
+- Use `prd.md` for product scope and acceptance criteria, `design.md` for visual/interaction constraints, and `antislop.md` for quality and implementation discipline.
 - Protected behavior includes the opening gate, reveal/section sequence, candle interaction, YouTube player behavior, copy, typography, color palette, layout, responsive behavior, and static-export/deployment contract.
 - Do not replace real content with generic placeholders or invent personal photos, messages, media, or product features.
 - Do not remove, reorder, or rewrite sections based only on aesthetic preference.
@@ -20,7 +21,7 @@ This file is the mandatory entry point for AI coding assistants and human contri
 
 ## 3. Required workflow
 
-1. Read the four canonical documents listed above.
+1. Read the canonical documents listed in section 7.
 2. Restate the requested outcome, acceptance criteria, and explicit non-goals.
 3. Verify GitHub branch/commit and search Linear for an existing issue before creating a new one for substantive work.
 4. Inspect the smallest relevant source area and trace its state, events, assets, and responsive behavior.
@@ -57,7 +58,12 @@ Stop before editing if the request requires guessing personal content, changing 
 
 ## 7. Canonical project instructions
 
+Read these documents for every substantive coding task:
+
 - [Master Vibe-Coding Prompt](docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md)
+- [Product Requirements Document](docs/vibe-coding/prd.md)
+- [Design Contract](docs/vibe-coding/design.md)
+- [Anti-Slop Rules](docs/vibe-coding/antislop.md)
 - [Session Start Checklist](docs/vibe-coding/SESSION-START-CHECKLIST.md)
 - [AI Toolchain & Plugin Integrations](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md)
 - [Project Context](docs/vibe-coding/PROJECT-CONTEXT.md)
