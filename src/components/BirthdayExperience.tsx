@@ -1,16 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { birthday } from "@/data/birthday";
 import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 import { celebrate } from "@/components/celebrate";
 
 const copy = birthday.copy;
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type BodyStyles = {
   overflow: string;
@@ -27,183 +23,16 @@ export function BirthdayExperience() {
   const [closing, setClosing] = useState(false);
   const gateRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const timerRef = useRef<number | null>(null);
-
-  useGSAP((_, contextSafe) => {
-    if (!opened || !pageRef.current) return;
-
-    const media = gsap.matchMedia();
-    media.add(
-      {
-        isMobile: "(max-width: 680px)",
-        reduceMotion: "(prefers-reduced-motion: reduce)",
-      },
-      ({ conditions }) => {
-        if (conditions?.reduceMotion || !pageRef.current) return;
-
-        const page = pageRef.current;
-        const isMobile = Boolean(conditions?.isMobile);
-        const revealElements = gsap.utils.toArray<HTMLElement>("[data-reveal]", page);
-
-        revealElements.forEach((element) => {
-          const variant = element.dataset.reveal;
-          const delay = Number(element.dataset.revealDelay ?? 0);
-          const from: gsap.TweenVars = {
-            autoAlpha: 0,
-            y: isMobile ? 20 : 32,
-          };
-
-          if (variant === "slide-left") {
-            from.x = isMobile ? -18 : -30;
-            from.y = 10;
-          } else if (variant === "letter") {
-            from.y = isMobile ? 24 : 38;
-            from.rotationX = 3;
-            from.transformPerspective = 900;
-            from.scale = 0.985;
-          } else if (variant === "wish") {
-            from.x = isMobile ? 16 : 26;
-            from.y = 8;
-          } else if (variant === "closing") {
-            from.y = isMobile ? 26 : 38;
-            from.scale = 0.965;
-          }
-
-          const timeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: element,
-              start: isMobile ? "top 92%" : "top 87%",
-              end: "bottom 10%",
-              toggleActions: "play reverse play reverse",
-              invalidateOnRefresh: true,
-            },
-          });
-
-          timeline.fromTo(element, from, {
-            autoAlpha: 1,
-            x: 0,
-            y: 0,
-            rotationX: 0,
-            scale: 1,
-            duration: isMobile ? 0.68 : 0.86,
-            delay,
-            ease: "power3.out",
-          });
-
-          if (variant === "letter") {
-            const letterParts = Array.from(element.querySelectorAll<HTMLElement>(".letter > *"));
-            if (letterParts.length > 0) {
-              timeline.fromTo(
-                letterParts,
-                { autoAlpha: 0, y: 13 },
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  duration: 0.52,
-                  stagger: 0.065,
-                  ease: "power2.out",
-                },
-                "-=0.34",
-              );
-            }
-          }
-
-          if (variant === "closing") {
-            const ornament = element.querySelector<HTMLElement>(".closing-card__ornament");
-            if (ornament) {
-              timeline.fromTo(
-                ornament,
-                { rotation: -18, scale: 0.72 },
-                { rotation: 0, scale: 1, duration: 0.78, ease: "back.out(1.6)" },
-                "<+0.12",
-              );
-            }
-          }
-        });
-
-        const hero = page.querySelector<HTMLElement>(".hero");
-        const heroCopy = page.querySelector<HTMLElement>(".hero__copy");
-        const heroVisual = page.querySelector<HTMLElement>(".hero__visual");
-        if (hero && heroCopy && heroVisual) {
-          const scrollTrigger = {
-            trigger: hero,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.75,
-            invalidateOnRefresh: true,
-          };
-
-          gsap.to(heroCopy, {
-            yPercent: isMobile ? -3 : -7,
-            opacity: isMobile ? 0.92 : 0.8,
-            ease: "none",
-            scrollTrigger,
-          });
-          gsap.to(heroVisual, {
-            yPercent: isMobile ? -5 : -12,
-            scale: isMobile ? 0.985 : 0.95,
-            opacity: isMobile ? 0.92 : 0.78,
-            ease: "none",
-            scrollTrigger,
-          });
-        }
-
-        const hoverCleanups: Array<() => void> = [];
-        const bindHover = (
-          target: HTMLElement | null,
-          animated: HTMLElement | null,
-          enterVars: gsap.TweenVars,
-          leaveVars: gsap.TweenVars,
-        ) => {
-          if (!target || !animated) return;
-
-          const animateEnter = () => {
-            gsap.to(animated, { ...enterVars, overwrite: "auto" });
-          };
-          const animateLeave = () => {
-            gsap.to(animated, { ...leaveVars, overwrite: "auto" });
-          };
-          const onEnter = contextSafe?.(animateEnter) ?? animateEnter;
-          const onLeave = contextSafe?.(animateLeave) ?? animateLeave;
-
-          target.addEventListener("pointerenter", onEnter);
-          target.addEventListener("pointerleave", onLeave);
-          hoverCleanups.push(() => {
-            target.removeEventListener("pointerenter", onEnter);
-            target.removeEventListener("pointerleave", onLeave);
-          });
-        };
-
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          page.querySelectorAll<HTMLElement>(".wish-item").forEach((item) => {
-            bindHover(
-              item,
-              item.querySelector<HTMLElement>(".wish-item__mark"),
-              { x: 4, rotation: 45, scale: 1.08, duration: 0.28, ease: "power2.out" },
-              { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power2.out" },
-            );
-          });
-
-          const candleButton = page.querySelector<HTMLElement>(".closing-card__button");
-          bindHover(
-            candleButton,
-            candleButton?.querySelector<HTMLElement>("[aria-hidden='true']") ?? null,
-            { rotation: 45, scale: 1.12, duration: 0.32, ease: "back.out(2)" },
-            { rotation: 0, scale: 1, duration: 0.28, ease: "power2.out" },
-          );
-        }
-
-        return () => hoverCleanups.forEach((cleanup) => cleanup());
-      },
-    );
-
-    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => {
-      window.cancelAnimationFrame(refreshFrame);
-      media.revert();
-    };
-  }, { scope: pageRef, dependencies: [opened], revertOnUpdate: true });
-
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroCopyY = useTransform(scrollYProgress, [0, 1], [0, -54]);
+  const heroVisualY = useTransform(scrollYProgress, [0, 1], [0, 108]);
+  const heroVisualRotate = useTransform(scrollYProgress, [0, 1], [0, 3]);
 
   useEffect(() => {
     if (opened) return;
@@ -317,8 +146,19 @@ export function BirthdayExperience() {
   return (
     <>
       {!opened && (
-        <div
+        <motion.div
           className={`opening-gate${closing ? " opening-gate--closing" : ""}`}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{
+            opacity: closing ? 0 : 1,
+            y: closing ? -8 : 0,
+            scale: closing ? 1.015 : 1,
+          }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: closing ? 0.42 : 0.85, ease: [0.22, 1, 0.36, 1] }
+          }
           role="dialog"
           aria-modal="true"
           aria-label={copy.opening.ariaLabel}
@@ -351,7 +191,7 @@ export function BirthdayExperience() {
             </div>
           </div>
           <span className="opening-gate__bottom">{birthday.birthdayLabel.replaceAll(" ", " · ")}</span>
-        </div>
+        </motion.div>
       )}
 
       <main ref={pageRef} className="birthday-page" aria-hidden={!opened} inert={!opened}>
@@ -363,8 +203,14 @@ export function BirthdayExperience() {
           <span className="site-topline__date">{copy.header.date}</span>
         </header>
 
-        <section className="hero section-shell" id="top" aria-labelledby="hero-title">
-          <div className="hero__copy">
+        <section ref={heroRef} className="hero section-shell" id="top" aria-labelledby="hero-title">
+          <motion.div
+            className="hero__copy"
+            initial={{ opacity: 0, y: 38, filter: "blur(8px)" }}
+            animate={opened ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 24 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.05, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            style={shouldReduceMotion ? undefined : { y: heroCopyY }}
+          >
             <span className="eyebrow hero__eyebrow">{copy.hero.eyebrow}</span>
             <p className="hero__intro">{birthday.petName},</p>
             <h1 id="hero-title" tabIndex={-1}>
@@ -383,24 +229,49 @@ export function BirthdayExperience() {
               </span>
             </div>
             <span className="hero__script">{copy.hero.script}</span>
-          </div>
+          </motion.div>
 
-          <div className="hero__visual">
+          <motion.div
+            className="hero__visual"
+            initial={{ opacity: 0, x: 54, y: 28, rotate: 3, scale: 0.94 }}
+            animate={opened ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } : { opacity: 0, x: 34 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 58, damping: 17, delay: 0.28 }}
+            style={shouldReduceMotion ? undefined : { y: heroVisualY, rotate: heroVisualRotate }}
+          >
             <div className="hero__photo-backdrop" aria-hidden="true" />
-            <figure className="hero__card">
+            <motion.figure
+              className="hero__card"
+              whileHover={shouldReduceMotion ? undefined : { y: -9, rotate: -1.2, scale: 1.015 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
               <span className="hero__card-age">{birthday.age}</span>
               <span className="hero__card-label">{copy.hero.ageLabel}</span>
               <span className="hero__card-name">{birthday.fullName}</span>
               <span className="hero__card-date">{copy.hero.eyebrow}</span>
-            </figure>
-            <span className="hero__flower hero__flower--one" aria-hidden="true">✦</span>
-            <span className="hero__flower hero__flower--two" aria-hidden="true">✶</span>
-          </div>
+            </motion.figure>
+            <motion.span
+              className="hero__flower hero__flower--one"
+              aria-hidden="true"
+              animate={shouldReduceMotion ? undefined : { rotate: [0, 16, -8, 0], y: [0, -8, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            >✦</motion.span>
+            <motion.span
+              className="hero__flower hero__flower--two"
+              aria-hidden="true"
+              animate={shouldReduceMotion ? undefined : { rotate: [0, -18, 12, 0], y: [0, 7, 0] }}
+              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
+            >✶</motion.span>
+          </motion.div>
 
-          <a href="#pesan" className="scroll-cue">
+          <motion.a
+            href="#pesan"
+            className="scroll-cue"
+            animate={shouldReduceMotion ? undefined : { y: [0, 7, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          >
             <span aria-hidden="true" />
             {copy.hero.scroll}
-          </a>
+          </motion.a>
         </section>
 
         {opened && <MusicSection />}
