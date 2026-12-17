@@ -174,7 +174,7 @@ export function BirthdayExperience() {
           </div>
         </section>
 
-        <BirthdaySections />
+        <BirthdaySections opened={opened} />
 
         <footer className="page-footer">
           <span>{copy.footer.note}</span>
