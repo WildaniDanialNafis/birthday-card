@@ -15,6 +15,8 @@
 
 These documents complement the agent workflow instructions. They do not override explicit product-owner approval for a change.
 
+- [AI Agent Instruction File Compatibility](AGENT-FILE-COMPATIBILITY.md): supported agent-specific entry points and the mandatory all-Markdown reading policy.
+
 ## 3. Verified technology snapshot
 
 The current package.json declares:
