@@ -1,6 +1,6 @@
 # Birthday Card — Product Requirements Document
 
-> Product contract for planning and evaluating changes. This PRD describes the reconstructed experience currently represented by this repository; it is not permission to invent features or personal content.
+> Product contract for the reconstructed Birthday For Mas Yusfi experience and its explicitly approved editorial redesign.
 
 ## 1. Product identity
 
@@ -12,9 +12,9 @@
 
 ## 2. Product purpose
 
-Present a warm, personal birthday experience for Mas Yusfi through a guided reveal, existing written sections, a candle interaction, and an embedded YouTube experience.
+Create a personal birthday experience from Nafis to Mas Yusfi. The page should feel like a thoughtful letter delivered through a small, intentional digital experience—not a generic birthday landing page.
 
-The experience should feel intentional and personal rather than like a generic birthday-card template. Preserve the existing recovered content and behavior unless the product owner explicitly requests a change.
+The approved direction is **intimate & personal at the core, editorial & cinematic in presentation**.
 
 ## 3. Audience and usage
 
@@ -25,75 +25,82 @@ The experience should feel intentional and personal rather than like a generic b
 
 Do not infer additional audience roles, analytics needs, accounts, or personalization features.
 
-## 4. Current experience and requirements
+## 4. Experience arc
 
-The following are repository-documented product elements. Verify their current implementation before changing them.
+The experience has three movements:
 
-| Area | Requirement |
-|---|---|
-| Opening gate | Preserve the existing entry/opening interaction and its transition into the card. |
-| Reveal sequence | Preserve the existing sequence and state transitions between the card sections. |
-| Written content | Preserve the current wording, language, section order, and intended meaning. |
-| Candle interaction | Preserve the existing candle/button interaction and its resulting state. |
-| YouTube | Preserve the current player integration and account for browser autoplay/embed restrictions. |
-| Visual identity | Preserve the established dark visual language, orange accents, locally stored Cormorant Garamond font assets, composition, and responsive presentation. |
-| Media | Do not invent or substitute personal photos. The recovered photos configuration was empty; `placeholder-w900.webp` is a recovery asset, not a photo of the recipient. |
-| Deployment | Preserve compatibility with Next.js static export and the documented Cloudflare Pages deployment contract. |
+1. **Open:** a quiet, direct invitation to open the personal message.
+2. **Read:** the existing letter is the central content. Music is optional accompaniment. Existing wishes support the letter and are not presented as generic feature cards.
+3. **Close:** a one-shot candle interaction leads into the existing closing message and sender signature.
+
+The page remains one continuous experience. Navigation, section groupings, and visual composition may change to serve this arc.
 
 ## 5. Functional requirements
 
-1. The opening gate must continue to provide the existing way into the experience.
-2. The reveal flow must continue to expose the existing sections in their established order.
-3. Existing interactive controls must retain their purpose, state behavior, and usable keyboard/focus behavior.
-4. The candle interaction must retain its current behavior.
-5. The YouTube player must retain its current integration without promising autoplay where browser policy may prevent it.
-6. Existing copy and media references must remain intact unless a content change is explicitly requested.
-7. The built application must remain compatible with the repository's static-export configuration.
+1. The opening invitation must provide a clear, keyboard-accessible way into the experience.
+2. The existing letter content must remain readable and central.
+3. The existing wishes must remain present and retain their wording and meaning.
+4. The YouTube player must be opt-in and must not depend on autoplay. Existing YouTube and Spotify destination URLs remain unchanged.
+5. The candle interaction must remain one-shot and show an understandable confirmation.
+6. Existing personal copy, sender/recipient facts, birthday facts, and music references must remain intact.
+7. The application must remain compatible with Next.js static export and Cloudflare Pages.
 
-These are preservation requirements, not authorization to rewrite or reimplement the experience.
+## 6. Visual and interaction requirements
 
-## 6. Non-functional requirements
+- Use an intimate editorial composition with clear typographic hierarchy and deliberate whitespace.
+- Replace the previous dark/orange landing-page composition with a warm paper/ink palette and restrained accent.
+- Use the local Cormorant Garamond font assets; maintain readable body typography.
+- Avoid generic birthday-card patterns, card grids, decorative gradients, excessive glow, and motion without purpose.
+- Use Tailwind CSS 4.3.5 for utility styling and CSS theme tokens.
+- Use Motion 15.0.3 for purposeful transitions and state feedback.
+- Preserve semantic HTML, keyboard access, visible focus, touch usability, and reduced-motion support.
+- Keep native scrolling and anchor navigation.
 
-- Responsive behavior must remain usable across supported mobile and desktop viewports.
-- Interactive elements must have meaningful accessible names, keyboard access, visible focus, and appropriate semantics.
-- Motion must respect reduced-motion preferences where applicable.
-- Keep client-side behavior reliable and avoid unnecessary dependencies.
-- Keep assets local when required by the static-export contract.
-- Avoid regressions in loading, navigation, reveal state, and media behavior.
+## 7. Content and media constraints
 
-## 7. Explicit non-goals
+- Do not invent memories, quotations, photographs, captions, personal facts, or additional messages.
+- The recovered project contains no actual recipient photos. Do not use the recovery placeholder as a real photo.
+- Visual composition and grouping may change; rewriting or removing substantive personal copy requires a separate decision.
+- Keep the existing music URLs. Do not promise autoplay or silently change destinations.
 
-Unless separately requested, do not add:
+## 8. Explicit non-goals
+
+Do not add:
 - User accounts, authentication, databases, APIs, or server-side personalization.
 - A CMS, admin dashboard, analytics, or tracking.
-- A new photo gallery or invented recipient photos.
-- New messages, memories, sections, or personal facts.
 - A generic template/theme editor or multi-recipient product system.
-- New animation, sound, or media features solely for decoration.
-- A framework migration, state-management library, or architectural rewrite.
+- Invented personal media or filler content.
+- A smooth-scroll engine or multiple animation libraries without a demonstrated requirement.
+- A framework migration or state-management library.
+- Deployment or domain configuration changes.
 
-## 8. Acceptance criteria for changes
+## 9. Non-functional requirements
 
-Every product change must state task-specific acceptance criteria. At minimum:
+- Responsive behavior must be usable across supported mobile and desktop viewports.
+- Interactive elements must have meaningful accessible names, keyboard access, visible focus, and appropriate semantics.
+- Motion must respect reduced-motion preferences.
+- Keep client-side behavior reliable and dependencies justified.
+- Keep assets local when required by the static-export contract.
+- Avoid regressions in loading, navigation, media behavior, and reading access.
 
-- The requested outcome is implemented and demonstrable.
-- Unrequested copy, content, section order, visual identity, and interactions remain unchanged.
-- Mobile and desktop behavior relevant to the change are checked.
-- Keyboard, focus, semantic, and reduced-motion implications are considered.
-- `npm run typecheck` and `npm run build` are run when relevant; report exact outcomes.
-- Visual correctness is not claimed without browser verification.
-- Static export and deployment assumptions are not changed without explicit approval.
-- The final diff contains no unrelated edits, secrets, or generated artifacts.
+## 10. Acceptance criteria
 
-## 9. Evidence and uncertainty
+- The result has a distinct visual concept and coherent open/read/close arc.
+- The letter is the visual and experiential center.
+- Music is optional and loads only after an explicit visitor action.
+- The candle interaction works once and exposes its resulting state accessibly.
+- Desktop and mobile compositions are intentionally designed.
+- No overflow, clipping, overlapping text, or inaccessible controls.
+- Keyboard, focus, touch, and reduced-motion states are checked.
+- Dependencies are justified and package manifest/lockfile are synchronized.
+- `npm run typecheck` and `npm run build` pass.
+- Browser review is performed before claiming visual correctness.
+- Static export and Cloudflare Pages compatibility remain intact.
 
-The original TypeScript/React source was not available. The current application was reconstructed from deployment HTML, JavaScript bundles, CSS, and recovered assets. Therefore:
+## 11. Evidence and uncertainty
 
-- Treat current repository source as the implementation authority.
-- Treat README reconstruction notes as documented evidence, not proof of byte-for-byte parity with the original source.
-- Label assumptions and unresolved behavior explicitly.
-- Inspect the implementation and, when needed, compare against available production evidence before making a fidelity claim.
+The original TypeScript/React source was not available. The current application was reconstructed from deployment HTML, JavaScript bundles, CSS, and recovered assets. Treat the committed repository as the implementation authority and label assumptions or unresolved behavior explicitly.
 
-## 10. Change control
+## 12. Change control
 
-A PRD change that alters product purpose, scope, content, protected interactions, or deployment behavior requires explicit product-owner direction. Record the decision and update this document only after the change is agreed.
+The product owner explicitly authorized the full visual and interaction redesign on 2026-12-17. This authorization permits changing the previous visual identity, layout, and interaction composition, but does not authorize inventing personal content, changing deployment configuration, merging, or deploying.

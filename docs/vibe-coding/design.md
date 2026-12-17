@@ -1,106 +1,87 @@
 # Birthday Card — Design Contract
 
-> Visual and interaction baseline for the reconstructed Birthday For Mas Yusfi experience. This document protects the current design; it is not a redesign brief.
+> Approved redesign direction: intimate and personal at the core, editorial and cinematic in presentation. The interface should feel like a carefully composed personal letter, not a generic birthday landing page.
 
 ## 1. Design source of truth
 
-Use this order when resolving design questions:
+Resolve design questions in this order:
 
-1. The current rendered application and its committed source/styles/assets.
-2. Verified repository documentation and recovered production evidence described in `README.md`.
-3. Explicit design direction from the product owner.
-4. Agent interpretation only where evidence is missing, and never for personal content.
+1. The current committed application, assets, and rendered behavior.
+2. Explicit product-owner direction recorded in the PRD and Linear issue WIL-5.
+3. Verified reconstruction evidence in README and repository history.
+4. Design interpretation only where evidence is missing; never invent personal content.
 
-Do not invent exact token values from screenshots or memory. Read the current CSS and assets before changing a value.
+The original React source was unavailable and the current project was reconstructed from a production deployment. Avoid claims of exact original-source parity.
 
-## 2. Established visual identity
+## 2. Experience concept
 
-Repository documentation records these characteristics:
+The experience is one continuous personal message with three movements:
 
-- Dark visual language with orange accents.
-- Locally stored Cormorant Garamond font assets.
-- A personal, celebratory composition rather than a generic commercial template.
-- Existing typography, copy, spacing, layout, section sequence, and responsive behavior recovered from production evidence.
+1. **Open** — a quiet invitation addressed directly to Mas Yusfi.
+2. **Read** — the existing letter is the emotional and visual center. Music is optional accompaniment. Existing wishes support the letter rather than competing as separate feature cards.
+3. **Close** — the candle is the final deliberate gesture, followed by the existing closing note and signature.
 
-The current source and rendered application define the exact values, sizing, hierarchy, and component treatment. This document intentionally does not fabricate hex colors, font scales, spacing tokens, or breakpoint values.
+Every visual element and interaction must serve this arc. Avoid unrelated navigation, generic dashboard patterns, stock imagery, decorative card grids, or sections added only to lengthen the page.
 
-## 3. Layout and composition
+## 3. Visual language
 
-- Preserve the existing page composition, content widths, alignment, section spacing, and visual hierarchy.
-- Preserve the established order and relationship of the opening gate, revealed content, sections, candle interaction, and YouTube player.
-- Do not introduce new navigation, panels, cards, or content regions unless the task requires them.
-- Avoid layout shift when loading fonts, media, or interactive states.
-- Keep the existing visual balance at mobile and desktop sizes.
+- Use a warm paper, ink, and restrained editorial-accent palette.
+- Create hierarchy through typography, whitespace, alignment, and editorial numbering—not gradients, glassmorphism, heavy shadows, glowing borders, or ornamental clutter.
+- Use the locally stored Cormorant Garamond font assets with an intentional readable sans-serif body face.
+- Keep the letter visually dominant. Supporting sections should be quieter.
+- Use thin rules and restrained surface separation where they clarify structure.
+- Do not add personal photography or substitute the recovery placeholder for a real image.
 
-## 4. Typography and content presentation
+## 4. Styling and motion libraries
 
-- Preserve the current locally stored font assets and their intended usage.
-- Do not replace the established typography with default/system fonts as a shortcut.
-- Preserve wording, punctuation, language, line breaks where meaningful, and text hierarchy.
-- Do not rewrite personal messages for tone or grammar without explicit permission.
-- Avoid arbitrary font-weight, letter-spacing, line-height, or text-transform changes.
+- Tailwind CSS 4.3.5 is the utility and design-token layer. Define project tokens in CSS with `@theme`; avoid adding a separate component design system.
+- Motion 15.0.3 is the interaction and transition layer. Use it for purposeful entrances, state transitions, and tactile feedback only.
+- Do not add a smooth-scroll engine or a second animation engine without a demonstrated product requirement.
+- Keep CSS responsible for stable layout, responsive rules, focus styles, and reduced-motion fallbacks.
+- Keep the dependency list small and compatible with Next.js 16.5.1, React 19.2.0, and static export.
 
-## 5. Color, surfaces, and decoration
+## 5. Typography and content
 
-- Preserve the current dark palette and orange accent treatment.
-- Read the existing design tokens and CSS before editing colors, shadows, borders, gradients, or surface treatments.
-- Do not add decorative effects, gradients, glassmorphism, excessive glow, or generic UI styling without a clear requirement.
-- Maintain sufficient contrast and visible interactive states.
+- Preserve the existing Indonesian personal copy, sender/recipient facts, birthday facts, music references, and intended meaning.
+- Do not rewrite, shorten, expand, or remove substantive personal messages without a separate product-owner decision.
+- Composition, grouping, heading placement, and section presentation may change to support the new experience arc.
+- Use the existing local Cormorant Garamond font assets; do not silently replace them with a remote font dependency.
+- Ensure long text remains readable at narrow widths and browser zoom.
 
 ## 6. Interaction and motion
 
-- Preserve the opening gate and reveal sequence, including the existing timing and state transitions.
-- Preserve the candle interaction and YouTube player behavior.
-- Keep controls keyboard-operable with visible focus and meaningful accessible names.
-- Respect `prefers-reduced-motion` for non-essential motion.
-- Avoid adding motion that delays access to content or makes controls harder to use.
-- Do not promise autoplay; browser and embedding policies may restrict media playback.
+- The opening invitation must be keyboard-operable and trap focus while modal.
+- The letter should be immediately readable; motion must not delay or gate access to the text.
+- Music is opt-in: do not depend on autoplay. Load the YouTube player only after the visitor requests it.
+- The candle action is one-shot. Its state must be communicated in text and not only through animation or color.
+- Respect `prefers-reduced-motion`; essential information and controls must remain visible and usable.
+- Keep native document scrolling and anchor navigation.
 
 ## 7. Responsive behavior
 
-- Inspect the actual responsive CSS and test relevant viewport sizes before modifying layout.
-- Prevent horizontal overflow, clipped controls, overlapping text, and unreachable content.
-- Preserve touch usability and adequate interactive target sizes.
-- Do not assume desktop layout can simply be scaled down to mobile.
-- Report the exact viewport sizes and states checked during visual validation.
+- Design mobile and desktop compositions intentionally; do not simply scale the desktop grid.
+- Prevent horizontal overflow, clipped headings, overlapping content, and unreachable controls.
+- Keep touch targets usable and ensure interactive states do not depend on hover.
+- Test at representative narrow mobile and desktop viewport sizes and report the exact dimensions.
 
-## 8. Assets and personal media
+## 8. Accessibility
 
-- Prefer existing committed assets and local font files.
-- Do not use `placeholder-w900.webp` as if it were a real photo of Mas Yusfi.
-- Do not source, generate, or fabricate personal photos, messages, or memories without explicit authorization.
-- Do not remove or replace recovered assets until their purpose and references have been checked.
-- Keep asset paths compatible with static export.
+- Use semantic landmarks and native controls.
+- Provide meaningful accessible names, logical focus order, visible focus, and keyboard operation.
+- Preserve sufficient text/control contrast and browser zoom behavior.
+- Use status semantics for the candle confirmation.
+- Check keyboard focus in the opening dialog, media disclosure, and closing interaction.
+- Reduced-motion mode must not hide content or make any interaction unavailable.
 
-## 9. Accessibility baseline
+## 9. Visual acceptance checklist
 
-- Use semantic HTML and native controls where appropriate.
-- Ensure keyboard access, logical focus order, visible focus, and accessible names.
-- Maintain readable contrast and text scaling behavior.
-- Ensure interactive state is not communicated by color alone.
-- Check reduced-motion behavior and media controls.
-- Do not hide focus outlines without a clear, accessible replacement.
-
-## 10. Visual change protocol
-
-Before a visual change:
-
-1. Capture or inspect the current relevant page/state.
-2. Identify the exact requested visual difference.
-3. Identify protected neighboring elements and responsive states.
-4. Make the smallest targeted change.
-5. Compare before/after at relevant viewports and interaction states.
-6. Report browser verification evidence. If it was not performed, mark visual validation **NOT RUN**.
-
-A successful build or source review is not proof of visual correctness.
-
-## 11. Design acceptance checklist
-
-- [ ] Existing visual identity is preserved outside the requested scope.
-- [ ] Typography and local font loading remain correct.
-- [ ] Layout remains coherent on relevant mobile and desktop viewports.
-- [ ] No unintended overflow, clipping, overlap, or layout shift.
-- [ ] Interactive and focus states remain visible and usable.
-- [ ] Reduced-motion behavior is respected.
-- [ ] Existing content, section order, and media behavior remain intact.
-- [ ] Browser comparison was performed, or visual validation is reported **NOT RUN**.
+- [ ] The letter is the visual center of the experience.
+- [ ] The opening, reading, and closing movements feel like one coherent message.
+- [ ] The composition does not resemble a generic collection of birthday cards.
+- [ ] Existing personal copy and facts remain intact.
+- [ ] No invented recipient photos, memories, or media are present.
+- [ ] Desktop and mobile layouts are intentionally composed.
+- [ ] Music is opt-in and does not rely on autoplay.
+- [ ] Keyboard, focus, touch, and reduced-motion states are usable.
+- [ ] Static export remains compatible.
+- [ ] Browser review is completed before claiming visual correctness.
