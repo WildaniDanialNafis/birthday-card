@@ -90,3 +90,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## 8. Multi-agent orchestration
+
+When the user assigns Claude as orchestrator, follow [Multi-Agent Orchestration](docs/vibe-coding/ORCHESTRATION.md). The user is Product Owner; Claude coordinates and integrates; Gemini, Codex, and other agents are workers assigned bounded tasks. Require written Task Briefs and Handoff Reports, verify actual diffs and validation evidence, and keep path ownership explicit. If direct agent dispatch is not exposed and verified, prepare the brief for the user to relay. This section does not override product-owner approval, the task-branch/PR requirement, or the prohibition on merging and deploying without explicit authorization.
