@@ -2021,3 +2021,120 @@ button[class*="button"] {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Section-specific motion: each part keeps its own entrance character. */
+.reveal--pending.music-section__copy {
+  transform: translate3d(-30px, 0, 0) scale(0.985);
+}
+.reveal--pending.message-section__heading,
+.reveal--pending.wishes-section__intro {
+  transform: translate3d(0, 28px, 0) scale(0.985);
+}
+.reveal--pending.letter-wrap {
+  transform: perspective(900px) translate3d(0, 34px, 0) rotateX(2deg) scale(0.975);
+  transform-origin: 50% 100%;
+}
+.reveal--pending.wish-item {
+  transform: translate3d(26px, 0, 0);
+}
+.reveal--pending.closing-card {
+  transform: translate3d(0, 38px, 0) scale(0.96);
+  transform-origin: 50% 70%;
+}
+.gallery-section .section-heading > .reveal.reveal--pending {
+  transform: translate3d(-22px, 22px, 0);
+}
+
+.letter-wrap .letter > * {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 0.48s ease,
+    transform 0.58s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.letter-wrap.reveal--visible .letter > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.letter-wrap.reveal--visible .letter > *:nth-child(1) {
+  transition-delay: 45ms;
+}
+.letter-wrap.reveal--visible .letter > *:nth-child(2) {
+  transition-delay: 95ms;
+}
+.letter-wrap.reveal--visible .letter > *:nth-child(3) {
+  transition-delay: 145ms;
+}
+.letter-wrap.reveal--visible .letter > *:nth-child(4) {
+  transition-delay: 195ms;
+}
+.letter-wrap.reveal--visible .letter > *:nth-child(5) {
+  transition-delay: 245ms;
+}
+
+.wish-item--2 {
+  transition-delay: 80ms;
+}
+.wish-item--3 {
+  transition-delay: 160ms;
+}
+.wish-item--4 {
+  transition-delay: 240ms;
+}
+
+.closing-card__ornament {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.closing-card.reveal--pending .closing-card__ornament {
+  transform: rotate(-18deg) scale(0.72);
+}
+.closing-card.reveal--visible .closing-card__ornament {
+  transform: rotate(0) scale(1);
+}
+
+@supports (animation-timeline: view()) {
+  .hero__copy {
+    animation: hero-copy-scroll linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  .hero__visual {
+    animation: hero-visual-scroll linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes hero-copy-scroll {
+    to {
+      opacity: 0.42;
+      transform: translate3d(0, -5%, 0);
+    }
+  }
+  @keyframes hero-visual-scroll {
+    to {
+      opacity: 0.52;
+      transform: translate3d(0, -7%, 0) scale(0.94);
+    }
+  }
+}
+
+@media (scripting: none) {
+  .letter-wrap .letter > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .letter-wrap .letter > *,
+  .closing-card__ornament,
+  .hero__copy,
+  .hero__visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
