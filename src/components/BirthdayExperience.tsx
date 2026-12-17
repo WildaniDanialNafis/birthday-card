@@ -209,7 +209,6 @@ export function BirthdayExperience() {
             initial={{ opacity: 0, y: 38, filter: "blur(8px)" }}
             animate={opened ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 24 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.05, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            style={shouldReduceMotion ? undefined : { y: heroCopyY }}
           >
             <span className="eyebrow hero__eyebrow">{copy.hero.eyebrow}</span>
             <p className="hero__intro">{birthday.petName},</p>
@@ -228,7 +227,10 @@ export function BirthdayExperience() {
                 <span>{copy.hero.ageLabel}</span>
               </span>
             </div>
-            <span className="hero__script">{copy.hero.script}</span>
+            <motion.span
+              className="hero__script"
+              style={shouldReduceMotion ? undefined : { y: heroCopyY }}
+            >{copy.hero.script}</motion.span>
           </motion.div>
 
           <motion.div
@@ -236,9 +238,12 @@ export function BirthdayExperience() {
             initial={{ opacity: 0, x: 54, y: 28, rotate: 3, scale: 0.94 }}
             animate={opened ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } : { opacity: 0, x: 34 }}
             transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 58, damping: 17, delay: 0.28 }}
-            style={shouldReduceMotion ? undefined : { y: heroVisualY, rotate: heroVisualRotate }}
           >
-            <div className="hero__photo-backdrop" aria-hidden="true" />
+            <motion.div
+              className="hero__photo-backdrop"
+              aria-hidden="true"
+              style={shouldReduceMotion ? undefined : { y: heroVisualY, rotate: heroVisualRotate }}
+            />
             <motion.figure
               className="hero__card"
               whileHover={shouldReduceMotion ? undefined : { y: -9, rotate: -1.2, scale: 1.015 }}
