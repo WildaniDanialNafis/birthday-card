@@ -1,7 +1,7 @@
 # Birthday Card — AI Toolchain & Plugin Integrations
 
-Last verified: **2026-12-17**  
-Repository: https://github.com/WildaniDanialNafis/birthday-card  
+Last verified: **2026-12-17**
+Repository: https://github.com/WildaniDanialNafis/birthday-card
 Linear project: https://linear.app/wildaninafis/project/birthday-card-agent-workflow-and-integrations-8b41962693d0
 
 This document records agent-side development tools. It does not describe dependencies required by the Birthday Card website.
@@ -41,8 +41,8 @@ The repository maintains compatibility entry points for commonly used coding age
 
 ### Linear
 
-Workspace: wildaninafis  
-Team: WIL  
+Workspace: wildaninafis
+Team: WIL
 Project: [Birthday Card — Agent Workflow & Integrations](https://linear.app/wildaninafis/project/birthday-card-agent-workflow-and-integrations-8b41962693d0)
 
 - Search for an existing issue before creating a new one.
@@ -85,4 +85,4 @@ When a connector is installed, removed, or its permissions materially change, re
 
 ## 7. Multi-agent orchestration
 
-Use [ORCHESTRATION.md](ORCHESTRATION.md) as the canonical role and handoff contract. The user is Product Owner; Claude is orchestrator when assigned; Gemini, Codex, and other available agents are bounded workers. Verify each agent's availability in the active session rather than assuming that an installed integration can dispatch work. When direct dispatch is unavailable or uncertain, Claude prepares a Task Brief for the user to relay. Workers return Handoff Reports with exact commits, changed paths, validation evidence, blockers, and risks. Claude reviews the actual changes before integration. No worker or orchestrator may merge or deploy without explicit product-owner authorization.
+Use [ORCHESTRATION.md](ORCHESTRATION.md) as the canonical role and handoff contract. The user is Product Owner; Codex is the default implementation worker; ChatGPT is an advisory reviewer/specification and testing partner; Claude is an optional orchestrator or analyst when available and explicitly assigned. Gemini and other available agents may be bounded workers. Verify actual availability and dispatch capability in the active session. Use written Task Briefs and Handoff Reports with exact commits, changed paths, validation evidence, blockers, and risks. Review actual changes before acceptance. No agent may commit, merge, or deploy without the corresponding Product Owner authorization.
