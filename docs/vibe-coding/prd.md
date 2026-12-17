@@ -27,23 +27,25 @@ Do not infer additional audience roles, analytics needs, accounts, or personaliz
 
 ## 4. Experience arc
 
-The experience has three movements:
+The experience is one continuous personal message with a single entry point:
 
-1. **Open:** a quiet, direct invitation to open the personal message.
-2. **Read:** the existing letter is the central content. Music is optional accompaniment. Existing wishes support the letter and are not presented as generic feature cards.
-3. **Close:** a one-shot candle interaction leads into the existing closing message and sender signature.
+1. **Open:** one quiet, direct invitation. This is the only opening/hero screen.
+2. **Read:** the invitation reveals the letter itself immediately. There must not be a second hero, duplicate greeting, or intermediate landing page. The existing letter is the central content.
+3. **Reflect:** existing wishes continue the letter as a quiet editorial list, not a generic feature module.
+4. **Close:** a one-shot candle interaction leads into the existing closing message and sender signature.
 
-The page remains one continuous experience. Navigation, section groupings, and visual composition may change to serve this arc.
+The opening gate is not a numbered content section. Any section numbering must reflect the actual reading order. Navigation, grouping, and composition may change to support the message, but must not create additional steps.
 
 ## 5. Functional requirements
 
 1. The opening invitation must provide a clear, keyboard-accessible way into the experience.
 2. The existing letter content must remain readable and central.
 3. The existing wishes must remain present and retain their wording and meaning.
-4. The YouTube player must be opt-in and must not depend on autoplay. Existing YouTube and Spotify destination URLs remain unchanged.
+4. When the visitor opens the invitation, the YouTube player must be created and request muted autoplay (`autoplay=1`, `mute=1`). Keep player controls available so the visitor can enable sound. Browser policy may prevent autoplay; audible autoplay must not be promised. Existing YouTube and Spotify destination URLs remain unchanged.
 5. The candle interaction must remain one-shot and show an understandable confirmation.
-6. Existing personal copy, sender/recipient facts, birthday facts, and music references must remain intact.
-7. The application must remain compatible with Next.js static export and Cloudflare Pages.
+6. The opening action must reveal the letter directly; no second hero or repeated greeting may intervene.
+7. Existing personal copy, sender/recipient facts, birthday facts, and music references must remain intact.
+8. The application must remain compatible with Next.js static export and Cloudflare Pages.
 
 ## 6. Visual and interaction requirements
 
@@ -61,7 +63,7 @@ The page remains one continuous experience. Navigation, section groupings, and v
 - Do not invent memories, quotations, photographs, captions, personal facts, or additional messages.
 - The recovered project contains no actual recipient photos. Do not use the recovery placeholder as a real photo.
 - Visual composition and grouping may change; rewriting or removing substantive personal copy requires a separate decision.
-- Keep the existing music URLs. Do not promise autoplay or silently change destinations.
+- Keep the existing music URLs. Do not promise audible autoplay; muted autoplay remains subject to browser policy. Do not silently change destinations.
 
 ## 8. Explicit non-goals
 
@@ -85,9 +87,10 @@ Do not add:
 
 ## 10. Acceptance criteria
 
-- The result has a distinct visual concept and coherent open/read/close arc.
+- The result has a distinct visual concept and coherent open/read/reflect/close arc.
+- The single opening invitation leads directly to the letter, without a duplicate hero.
 - The letter is the visual and experiential center.
-- Music is optional and loads only after an explicit visitor action.
+- The YouTube player loads after the single opening action and requests muted autoplay; sound remains visitor-controlled and subject to browser policy.
 - The candle interaction works once and exposes its resulting state accessibly.
 - Desktop and mobile compositions are intentionally designed.
 - No overflow, clipping, overlapping text, or inaccessible controls.
