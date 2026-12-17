@@ -15,17 +15,15 @@ export function Reveal({ children, className = "" }: RevealProps) {
     const element = elementRef.current;
     if (!element) return;
 
-    if (!("IntersectionObserver" in window)) {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches || !("IntersectionObserver" in window)) {
       setVisible(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        setVisible(entry.isIntersecting);
       },
       { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
     );
