@@ -1580,7 +1580,19 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-  .reveal {
+  .reveal,
+  .opening-gate,
+  .hero__copy,
+  .hero__visual,
+  .hero__flower,
+  .hero__script,
+  .scroll-cue,
+  .music-section__player,
+  .letter > *,
+  .gallery-item,
+  .closing-card__ornament,
+  .closing-card__button span,
+  .closing-card__surprise {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
