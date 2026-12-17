@@ -88,3 +88,7 @@ Deployment is a production-facing action: do not run it unless the user explicit
 - Do not delete recovery evidence or replace original assets without checking their purpose and getting authorization when destructive.
 - Keep documentation consistent with the actual manifest, source, and README.
 - Do not introduce application dependencies for agent-side plugins.
+
+## 8. Multi-agent workflow
+
+The repository's coordination model is documented in [ORCHESTRATION.md](ORCHESTRATION.md). The user is Product Owner; Claude orchestrates when assigned; Gemini, Codex, and other available agents perform bounded worker tasks. Task Briefs, Handoff Reports, path ownership, evidence-based integration review, and product-owner approval gates are required. This is an agent-side workflow only; it adds no website runtime dependency.
