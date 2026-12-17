@@ -82,3 +82,7 @@ Use only for OpenAI API/SDK/agent tasks and only when the dedicated documentatio
 ## 6. Updating this register
 
 When a connector is installed, removed, or its permissions materially change, re-check it in the current session, update the state/date based on actual evidence, document only verified capabilities, and never store credentials here.
+
+## 7. Multi-agent orchestration
+
+Use [ORCHESTRATION.md](ORCHESTRATION.md) as the canonical role and handoff contract. The user is Product Owner; Claude is orchestrator when assigned; Gemini, Codex, and other available agents are bounded workers. Verify each agent's availability in the active session rather than assuming that an installed integration can dispatch work. When direct dispatch is unavailable or uncertain, Claude prepares a Task Brief for the user to relay. Workers return Handoff Reports with exact commits, changed paths, validation evidence, blockers, and risks. Claude reviews the actual changes before integration. No worker or orchestrator may merge or deploy without explicit product-owner authorization.
