@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BirthdaySections } from "@/components/BirthdaySections";
+import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 
 const { celebrate } = vi.hoisted(() => ({ celebrate: vi.fn() }));
 vi.mock("@/components/celebrate", () => ({ celebrate }));
@@ -20,4 +20,12 @@ describe("BirthdaySections candle interaction", () => {
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(celebrate).toHaveBeenCalledOnce();
   });
+  it("keeps music playback user-initiated and defers the embedded player", () => {
+    render(<MusicSection />);
+    const player = screen.getByTitle("Lagu untuk Mas");
+
+    expect(player).toHaveAttribute("loading", "lazy");
+    expect(player.getAttribute("src")).toContain("autoplay=0");
+  });
+
 });
