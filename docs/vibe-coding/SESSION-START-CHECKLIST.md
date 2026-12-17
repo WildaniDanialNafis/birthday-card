@@ -6,6 +6,9 @@ Use this checklist at the beginning of every AI-assisted coding session.
 
 - [ ] Read root AGENTS.md.
 - [ ] Read MASTER-VIBE-CODING-PROMPT.md.
+- [ ] Read prd.md and confirm product scope/non-goals relevant to the task.
+- [ ] Read design.md and identify protected visual/interaction behavior.
+- [ ] Read antislop.md and apply its quality rules.
 - [ ] Read AI-TOOLCHAIN-INTEGRATIONS.md.
 - [ ] Read PROJECT-CONTEXT.md and relevant source files.
 - [ ] Verify GitHub repository, base branch, task branch, current commit SHA, and related PR.
@@ -32,6 +35,7 @@ Use this checklist at the beginning of every AI-assisted coding session.
 - [ ] Consider keyboard/focus behavior, mobile layout, reduced motion, and browser autoplay restrictions.
 - [ ] Add focused regression coverage where practical.
 - [ ] Do not weaken checks or change dependencies as incidental cleanup.
+- [ ] Reject generic filler, invented personal content, speculative features, and unnecessary abstractions using antislop.md.
 
 ## Before PR
 
@@ -40,7 +44,7 @@ Use this checklist at the beginning of every AI-assisted coding session.
 - [ ] Ensure .next/, node_modules/, and generated out/ are not accidentally committed unless explicitly intended.
 - [ ] Review the final diff for unrelated edits, secrets, changed copy, and interaction regressions.
 - [ ] Record exact PASS / FAIL / BLOCKED / NOT RUN results.
-- [ ] Update the related Linear issue and durable Markdown docs.
+- [ ] Update the related Linear issue and durable Markdown docs when product/design decisions change.
 - [ ] Use a GitHub task branch and PR. Do not push directly to main, merge, or deploy without explicit authorization.
 
 ## End-of-session handoff
