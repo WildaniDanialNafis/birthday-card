@@ -2106,19 +2106,23 @@ button[class*="button"] {
   }
   @keyframes hero-copy-scroll {
     to {
-      opacity: 0.42;
+      opacity: 0.72;
       transform: translate3d(0, -5%, 0);
     }
   }
   @keyframes hero-visual-scroll {
     to {
-      opacity: 0.52;
+      opacity: 0.6;
       transform: translate3d(0, -7%, 0) scale(0.94);
     }
   }
 }
 
 @media (scripting: none) {
+  .reveal--pending {
+    opacity: 1;
+    transform: none;
+  }
   .letter-wrap .letter > * {
     opacity: 1;
     transform: none;
