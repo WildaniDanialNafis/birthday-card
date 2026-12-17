@@ -7,7 +7,15 @@
 - Purpose: reconstructed personal birthday-card experience.
 - Deployment target documented in README: Cloudflare Pages static export.
 
-## 2. Verified technology snapshot
+## 2. Canonical product and quality documents
+
+- [Product Requirements Document](prd.md): product purpose, current requirements, non-goals, and acceptance criteria.
+- [Design Contract](design.md): visual identity, layout, typography, interaction, responsiveness, and accessibility constraints.
+- [Anti-Slop Rules](antislop.md): rules against generic content, speculative engineering, unnecessary complexity, and unsupported claims.
+
+These documents complement the agent workflow instructions. They do not override explicit product-owner approval for a change.
+
+## 3. Verified technology snapshot
 
 The current package.json declares:
 - Next.js 16.5.1
@@ -22,7 +30,7 @@ Scripts currently documented by the manifest:
 
 Always re-check package.json and the lockfile before version-sensitive work. Do not assume scripts or package versions that are not present.
 
-## 3. Reconstruction context
+## 4. Reconstruction context
 
 The README records that this repository was reconstructed from Cloudflare Pages deployments:
 - Primary deployment: 55908762
@@ -40,13 +48,13 @@ The README also records:
 
 Treat these as verified README notes. Inspect the actual current source before changing any detail.
 
-## 4. Product preservation contract
+## 5. Product preservation contract
 
 Unless the user explicitly asks for a change, preserve the opening gate and reveal behavior, existing section sequence and copy, personal wording and language, typography/colors/spacing/composition, responsive behavior, candle interaction, YouTube integration, and static export/Cloudflare Pages expectations.
 
 Do not invent photos, personal messages, memories, or new sections. Ask before replacing placeholder/recovery assets with personal media.
 
-## 5. Local development and deployment
+## 6. Local development and deployment
 
 The README currently documents:
 
@@ -72,7 +80,7 @@ npx wrangler pages deploy out --project-name birthday-for-mas-yusfi
 
 Deployment is a production-facing action: do not run it unless the user explicitly requests deployment.
 
-## 6. Repository hygiene
+## 7. Repository hygiene
 
 - Do not commit node_modules/, .next/, or generated out/ unless a task explicitly changes the artifact policy.
 - Do not delete recovery evidence or replace original assets without checking their purpose and getting authorization when destructive.
