@@ -102,3 +102,12 @@ Before reporting completion, ask:
 - Can a reviewer understand why each meaningful change exists?
 
 If any answer reveals unsupported work, remove it, verify it, or disclose the limitation.
+
+## 12. No orchestration theater
+
+- Do not claim an agent was invoked, consulted, or completed work unless the active environment provides verifiable evidence.
+- Do not delegate vague tasks without a written outcome, acceptance criteria, non-goals, and file ownership.
+- Do not treat a worker's summary as proof; inspect the actual diff and verify cited commits and checks.
+- Do not allow multiple workers to edit the same paths concurrently without an explicit conflict plan.
+- Do not merge worker output or mark a task complete when required handoff evidence is missing.
+- Keep product decisions, merge approval, and deployment authorization with the product owner.
