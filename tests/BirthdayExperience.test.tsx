@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { act } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BirthdayExperience } from "@/components/BirthdayExperience";
 
 vi.mock("@/components/celebrate", () => ({ celebrate: vi.fn() }));
@@ -15,6 +15,10 @@ function setReducedMotion(reduced: boolean) {
 }
 
 describe("BirthdayExperience opening gate", () => {
+  beforeEach(() => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  });
+
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
@@ -34,9 +38,12 @@ describe("BirthdayExperience opening gate", () => {
     const gate = screen.getByRole("dialog");
     const openButton = screen.getByRole("button", { name: "Buka" });
     expect(gate).toHaveFocus();
+    expect(gate).toHaveAttribute("aria-modal", "true");
+    expect(gate).toHaveAttribute("aria-describedby", "opening-description");
     expect(document.querySelector("main")).toHaveAttribute("aria-hidden", "true");
 
     fireEvent.click(openButton);
+    expect(openButton).toBeDisabled();
     expect(document.querySelector("main")).toHaveAttribute("aria-hidden", "true");
     await act(async () => {
       vi.advanceTimersByTime(420);
