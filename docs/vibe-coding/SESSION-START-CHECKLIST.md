@@ -2,6 +2,13 @@
 
 Use this checklist at the beginning of every AI-assisted coding session.
 
+## Before any action
+
+- [ ] Enumerate all project-owned `.md`, `.mdx`, and `.mdc` files, including hidden agent-configuration directories; exclude only `node_modules/`, `.next/`, `out/`, and `.git/`.
+- [ ] Read the complete contents of every discovered Markdown file before planning, running commands, browsing implementation details, or editing.
+- [ ] Repeat the inventory and full read after adding, removing, or changing any Markdown file.
+- [ ] Resolve instruction conflicts; `AGENTS.md` and its canonical project documents are authoritative.
+
 ## Before editing
 
 - [ ] Read root AGENTS.md.
@@ -10,7 +17,7 @@ Use this checklist at the beginning of every AI-assisted coding session.
 - [ ] Read design.md and identify protected visual/interaction behavior.
 - [ ] Read antislop.md and apply its quality rules.
 - [ ] Read AI-TOOLCHAIN-INTEGRATIONS.md.
-- [ ] Read PROJECT-CONTEXT.md and relevant source files.
+- [ ] Read PROJECT-CONTEXT.md, AGENT-FILE-COMPATIBILITY.md, and relevant source files.
 - [ ] Verify GitHub repository, base branch, task branch, current commit SHA, and related PR.
 - [ ] Search Linear for an existing issue/project before creating a new record.
 - [ ] State the requested outcome, acceptance criteria, non-goals, and personal-content constraints.
