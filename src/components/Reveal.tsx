@@ -16,20 +16,41 @@ export function Reveal({ children, className = "" }: RevealProps) {
     if (!element) return;
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionPreference.matches || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       setVisible(true);
       return;
     }
 
+    let reducedMotion = motionPreference.matches;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setVisible(entry.isIntersecting);
+        if (!reducedMotion) {
+          setVisible(entry.isIntersecting);
+        }
       },
       { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
     );
 
-    observer.observe(element);
-    return () => observer.disconnect();
+    const syncMotionPreference = () => {
+      reducedMotion = motionPreference.matches;
+
+      if (reducedMotion) {
+        observer.disconnect();
+        setVisible(true);
+        return;
+      }
+
+      setVisible(false);
+      observer.observe(element);
+    };
+
+    syncMotionPreference();
+    motionPreference.addEventListener("change", syncMotionPreference);
+
+    return () => {
+      motionPreference.removeEventListener("change", syncMotionPreference);
+      observer.disconnect();
+    };
   }, []);
 
   const classes = [
