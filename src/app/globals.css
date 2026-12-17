@@ -1571,6 +1571,25 @@ a {
     width: 100px;
   }
 }
+@media (scripting: none) {
+  .reveal,
+  .opening-gate,
+  .hero__copy,
+  .hero__visual,
+  .hero__flower,
+  .hero__script,
+  .scroll-cue,
+  .music-section__player,
+  .letter > *,
+  .gallery-item,
+  .closing-card__ornament,
+  .closing-card__button span,
+  .closing-card__surprise {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   :before,
