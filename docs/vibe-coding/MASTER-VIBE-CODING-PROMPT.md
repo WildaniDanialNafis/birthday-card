@@ -65,4 +65,4 @@ For meaningful work, report requested outcome, repository/branch/commit, files i
 
 ## Current stack snapshot
 
-The repository manifest currently declares Next.js 16.5.1, React 19.2.0, Motion 15.0.3, Tailwind CSS 4.3.5, @tailwindcss/postcss 4.3.5, PostCSS 8.5.6, and TypeScript ^5.9.3. Re-check package.json and the lockfile before version-sensitive work. The approved redesign uses Tailwind for styling and Motion for purposeful interaction; do not add further libraries without a demonstrated need.
+The repository manifest currently declares Next.js 16.5.1, React 19.2.0, Motion 15.0.3, Tailwind CSS 4.3.5, @tailwindcss/postcss 4.3.5, PostCSS 8.5.35, and TypeScript ^5.9.3. Re-check package.json and the lockfile before version-sensitive work. The approved redesign uses Tailwind for styling and Motion for purposeful interaction; do not add further libraries without a demonstrated need.
