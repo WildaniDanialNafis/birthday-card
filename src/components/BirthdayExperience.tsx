@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { birthday } from "@/data/birthday";
 import { BirthdaySections } from "@/components/BirthdaySections";
@@ -69,7 +70,7 @@ export function BirthdayExperience() {
     return () => window.cancelAnimationFrame(frame);
   }, [opened]);
 
-  const handleGateKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+  const handleGateKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key !== "Tab") return;
     event.preventDefault();
     openButtonRef.current?.focus();
@@ -130,7 +131,7 @@ export function BirthdayExperience() {
       </AnimatePresence>
 
       <motion.main
-        className="experience"
+        className="experience mx-auto w-full max-w-[1440px] px-6 md:px-12 bg-paper text-ink"
         aria-hidden={!opened}
         inert={!opened}
         initial={false}
@@ -138,7 +139,7 @@ export function BirthdayExperience() {
         transition={{ duration: shouldReduceMotion ? 0 : 0.7, ease: "easeOut" }}
       >
         <header className="masthead">
-          <a href="#top" className="masthead__wordmark" aria-label={copy.header.ariaLabel}>
+          <a href="#top" className="masthead__wordmark font-display" aria-label={copy.header.ariaLabel}>
             buat <span>{birthday.name.toLowerCase()}</span>
           </a>
           <span className="masthead__meta">{copy.header.date}</span>
