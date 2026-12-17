@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { birthday } from "@/data/birthday";
 import { Reveal } from "@/components/Reveal";
 import { celebrate } from "@/components/celebrate";
@@ -39,7 +40,13 @@ export function MusicSection() {
           </a>
         </div>
       </Reveal>
-      <div className="music-section__player">
+      <motion.div
+        className="music-section__player"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 36, scale: 0.97, filter: "blur(5px)" }}
+        whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.95, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+      >
         <iframe
           title={copy.music.playerTitle}
           src={embedUrl.toString()}
@@ -48,7 +55,7 @@ export function MusicSection() {
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -56,6 +63,7 @@ export function MusicSection() {
 export function BirthdaySections() {
   const [surpriseShown, setSurpriseShown] = useState(false);
   const celebrated = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const blowCandle = () => {
     if (celebrated.current) return;
@@ -84,22 +92,42 @@ export function BirthdaySections() {
           </h2>
         </Reveal>
         <Reveal className="letter-wrap" variant="letter">
-          <article className="letter" aria-label={copy.message.eyebrow}>
-            <div className="letter__topline">
+          <motion.article
+            className="letter"
+            aria-label={copy.message.eyebrow}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView={shouldReduceMotion ? undefined : "visible"}
+            viewport={{ once: false, amount: 0.24 }}
+            variants={{
+              hidden: { opacity: 0.5 },
+              visible: { opacity: 1, transition: { delayChildren: 0.18, staggerChildren: 0.12 } },
+            }}
+          >
+            <motion.div className="letter__topline" variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
               <span>{copy.message.date}</span>
               <span>{copy.message.recipient}</span>
-            </div>
-            <span className="letter__salutation">{copy.message.salutation}</span>
+            </motion.div>
+            <motion.span
+              className="letter__salutation"
+              variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+            >{copy.message.salutation}</motion.span>
             {birthday.message.map((paragraph, index) => (
-              <p className="letter__message" key={`${index}-${paragraph.slice(0, 12)}`}>
+              <motion.p
+                className="letter__message"
+                key={`${index}-${paragraph.slice(0, 12)}`}
+                variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
+              >
                 {paragraph}
-              </p>
+              </motion.p>
             ))}
-            <div className="letter__signature">
+            <motion.div
+              className="letter__signature"
+              variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }}
+            >
               <span>{copy.message.signatureLead}</span>
               <strong>{copy.message.signature}</strong>
-            </div>
-          </article>
+            </motion.div>
+          </motion.article>
         </Reveal>
       </section>
 
@@ -115,13 +143,21 @@ export function BirthdaySections() {
           </div>
           <div className="gallery-grid">
             {birthday.photos.map((photo, index) => (
-              <figure className={`gallery-item gallery-item--${index + 1}`} key={photo.src}>
+              <motion.figure
+                className={`gallery-item gallery-item--${index + 1}`}
+                key={photo.src}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 38, rotate: index % 2 === 0 ? -2 : 2 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                whileHover={shouldReduceMotion ? undefined : { y: -10, rotate: index % 2 === 0 ? 1 : -1, scale: 1.025 }}
+                transition={{ type: "spring", stiffness: 90, damping: 18 }}
+              >
                 {/* The recovered Yusfi deployment contains no published gallery items. */}
                 <div className="gallery-item__image-wrap">
                   <img className="gallery-item__image" src={photo.src} alt={photo.alt} />
                 </div>
                 {photo.caption && <figcaption className="gallery-item__caption">{photo.caption}</figcaption>}
-              </figure>
+              </motion.figure>
             ))}
           </div>
         </section>
@@ -152,7 +188,14 @@ export function BirthdaySections() {
 
       <section className="closing-section section-shell" aria-labelledby="closing-title">
         <Reveal className="closing-card" variant="closing">
-          <div className="closing-card__ornament" aria-hidden="true">✦</div>
+          <motion.div
+            className="closing-card__ornament"
+            aria-hidden="true"
+            initial={shouldReduceMotion ? false : { opacity: 0, rotate: -70, scale: 0.45 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, rotate: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ type: "spring", stiffness: 110, damping: 12, delay: 0.2 }}
+          >✦</motion.div>
           <span className="eyebrow">{copy.closing.eyebrow}</span>
           <h2 id="closing-title">
             {copy.closing.heading[0]}
@@ -160,12 +203,33 @@ export function BirthdaySections() {
             <em>{copy.closing.heading[1]}</em>
           </h2>
           <p id="closing-note">{birthday.closing}</p>
-          <button className="button button--primary closing-card__button" type="button" onClick={blowCandle}>
-            {copy.closing.button} <span aria-hidden="true">✧</span>
-          </button>
-          {surpriseShown && (
-            <p className="closing-card__surprise" role="status">{copy.closing.candleNote}</p>
-          )}
+          <motion.button
+            className="button button--primary closing-card__button"
+            type="button"
+            onClick={blowCandle}
+            whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.035 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 320, damping: 16 }}
+          >
+            {copy.closing.button}
+            <motion.span
+              aria-hidden="true"
+              animate={shouldReduceMotion ? undefined : { rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            >✧</motion.span>
+          </motion.button>
+          <AnimatePresence>
+            {surpriseShown && (
+              <motion.p
+                className="closing-card__surprise"
+                role="status"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ type: "spring", stiffness: 110, damping: 14 }}
+              >{copy.closing.candleNote}</motion.p>
+            )}
+          </AnimatePresence>
           <div className="closing-card__signature">
             <span>{copy.closing.signatureLead}</span>
             <strong>{copy.closing.signature}</strong>
