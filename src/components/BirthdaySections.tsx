@@ -23,29 +23,26 @@ export function BirthdaySections({ opened }: BirthdaySectionsProps) {
   return (
     <>
       <section className="letter-section" id="surat" aria-labelledby="letter-title">
-        <div className="section-index">
-          <span>02</span>
-          <span className="section-index__line" />
-          <span>{copy.message.eyebrow}</span>
-        </div>
-
         <div className="letter-section__layout">
-          <div className="letter-section__heading">
-            <p className="eyebrow">DARI NAFIS, UNTUK MAS</p>
-            <h2 id="letter-title">
-              {copy.message.heading[0]}
+          <header className="letter-section__heading">
+            <p className="eyebrow">{copy.message.eyebrow}</p>
+            <h1 id="letter-title" tabIndex={-1}>
+              {copy.hero.headingLead}
               <br />
-              <em>{copy.message.heading[1]}</em>
-            </h2>
-            <p className="letter-section__aside">{copy.message.date}</p>
-          </div>
+              <em>{copy.hero.headingSuffix} {birthday.name}.</em>
+            </h1>
+            <p className="letter-section__preface">{copy.hero.description}</p>
+            <p className="letter-section__aside">
+              {copy.message.heading.join(" ")} <span aria-hidden="true">·</span> {copy.message.date}
+            </p>
+          </header>
 
           <motion.article
             className="letter"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             aria-label={copy.message.eyebrow}
           >
             <div className="letter__topline">
@@ -65,8 +62,6 @@ export function BirthdaySections({ opened }: BirthdaySectionsProps) {
               <span>{copy.message.signatureLead}</span>
               <strong>{copy.message.signature}</strong>
             </div>
-
-            <div className="letter__seal" aria-hidden="true">N.</div>
           </motion.article>
         </div>
 
@@ -76,7 +71,9 @@ export function BirthdaySections({ opened }: BirthdaySectionsProps) {
             <p className="music-note__title">{birthday.music.title}</p>
             <span className="music-note__artist">{birthday.music.artist}</span>
             <span className="music-note__status" role="status">
-              {opened ? "Diputar otomatis · suara dapat diaktifkan di pemutar" : "Musik dimulai saat surat dibuka"}
+              {opened
+                ? "Pemutar meminta pemutaran otomatis tanpa suara. Suara dapat diaktifkan melalui kontrol YouTube."
+                : "Musik dimulai saat surat dibuka."}
             </span>
           </div>
           <div className="music-note__actions">
@@ -103,31 +100,25 @@ export function BirthdaySections({ opened }: BirthdaySectionsProps) {
       </section>
 
       <section className="wishes-section" aria-labelledby="wishes-title">
-        <div className="section-index">
-          <span>03</span>
-          <span className="section-index__line" />
-          <span>{copy.wishes.eyebrow}</span>
-        </div>
-
         <div className="wishes-section__layout">
-          <div className="wishes-section__heading">
-            <p className="eyebrow">YANG SAYA DOAKAN</p>
+          <header className="wishes-section__heading">
+            <p className="eyebrow">{copy.wishes.eyebrow}</p>
             <h2 id="wishes-title">
               {copy.wishes.heading[0]}
               <br />
               <em>{copy.wishes.heading[1]}</em>
             </h2>
-          </div>
+          </header>
 
           <ol className="wish-list">
             {birthday.wishes.map((wish, index) => (
               <motion.li
                 className="wish"
                 key={wish.title}
-                initial={shouldReduceMotion ? false : { opacity: 0, x: 16 }}
-                whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
-                transition={{ duration: 0.55, delay: index * 0.07 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: index * 0.04 }}
               >
                 <span className="wish__number">{String(index + 1).padStart(2, "0")}</span>
                 <div>
@@ -174,9 +165,9 @@ export function BirthdaySections({ opened }: BirthdaySectionsProps) {
             <motion.p
               className="candle-note"
               role="status"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
             >
               {copy.closing.candleNote}
             </motion.p>
