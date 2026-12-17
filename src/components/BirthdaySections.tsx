@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { birthday } from "@/data/birthday";
 
 const copy = birthday.copy;
@@ -91,25 +91,27 @@ export function BirthdaySections() {
           </div>
         </div>
 
-        {musicOpen && (
-          <motion.div
-            id="music-player"
-            className="music-player"
-            initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
-          >
-            <iframe
-              title={copy.music.playerTitle}
-              src={embedUrl.toString()}
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </motion.div>
-        )}
+        <AnimatePresence initial={false}>
+          {musicOpen && (
+            <motion.div
+              id="music-player"
+              className="music-player"
+              initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
+            >
+              <iframe
+                title={copy.music.playerTitle}
+                src={embedUrl.toString()}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       <section className="wishes-section" aria-labelledby="wishes-title">
