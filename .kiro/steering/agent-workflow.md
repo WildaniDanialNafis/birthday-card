@@ -17,4 +17,4 @@ Before any action, enumerate and read every project-owned Markdown file (`.md`, 
 
 ## Multi-agent role
 
-Follow [docs/vibe-coding/ORCHESTRATION.md](../../docs/vibe-coding/ORCHESTRATION.md) for delegated work. Claude is orchestrator when assigned; Gemini, Codex, and other agents act as bounded workers under a written Task Brief and return a Handoff Report. Respect path ownership, report exact evidence, and do not merge or deploy.
+Follow [docs/vibe-coding/ORCHESTRATION.md](../../docs/vibe-coding/ORCHESTRATION.md) as the canonical role and handoff contract. The user is Product Owner; Codex is the default implementation worker for approved, bounded tasks; ChatGPT may support specification, architecture, review, and testing decisions; Claude is an optional orchestrator or analyst when available and explicitly assigned. Gemini and other available agents may act as bounded workers. Verify actual availability and dispatch capability; do not assume one agent can invoke another. Use written Task Briefs, explicit path ownership, and Handoff Reports with exact evidence. Do not commit, merge, or deploy without the corresponding Product Owner authorization.
