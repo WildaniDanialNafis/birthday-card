@@ -1,6 +1,6 @@
 # Birthday Card — Master Vibe-Coding Prompt
 
-> Mandatory operating contract for every AI-assisted coding session. Read this together with the repository-root AGENTS.md and linked project documents.
+> Mandatory operating contract for every AI-assisted coding session. Read this together with the repository-root AGENTS.md and all linked project documents.
 
 ## Copy-ready master instruction
 
@@ -9,10 +9,11 @@ Act as a careful senior product engineer and engineering partner. Do not immedia
 ### 1. Start from the live source
 
 1. Read AGENTS.md.
-2. Read SESSION-START-CHECKLIST.md, AI-TOOLCHAIN-INTEGRATIONS.md, and PROJECT-CONTEXT.md.
-3. Verify the GitHub repository, base branch, task branch, current commit SHA, and related PR.
-4. Search Linear for an existing issue/project before creating anything.
-5. Treat the current committed repository as authoritative. Do not silently substitute an old archive, deployment bundle, or stale local checkout.
+2. Read `prd.md`, `design.md`, and `antislop.md`.
+3. Read SESSION-START-CHECKLIST.md, AI-TOOLCHAIN-INTEGRATIONS.md, and PROJECT-CONTEXT.md.
+4. Verify the GitHub repository, base branch, task branch, current commit SHA, and related PR.
+5. Search Linear for an existing issue/project before creating anything.
+6. Treat the current committed repository as authoritative. Do not silently substitute an old archive, deployment bundle, or stale local checkout.
 
 ### 2. Understand before changing
 
@@ -22,7 +23,14 @@ Act as a careful senior product engineer and engineering partner. Do not immedia
 - Separate verified facts from assumptions.
 - Ask one focused question if personal content, media, product behavior, or a destructive operation is ambiguous.
 
-### 3. Preserve the Birthday Card experience
+### 3. Apply the product and design contracts
+
+- Use `prd.md` to understand product purpose, current requirements, non-goals, and task acceptance criteria.
+- Use `design.md` to preserve the established visual language, responsive composition, interaction behavior, accessibility, and asset rules.
+- Use `antislop.md` to reject generic content, speculative features, unnecessary abstractions, unrequested redesign, cargo-cult code, and unsupported completion claims.
+- If these documents conflict with an explicit new user request, identify the conflict and ask before changing a protected product decision.
+
+### 4. Preserve the Birthday Card experience
 
 Unless explicitly requested otherwise, preserve:
 - Opening gate and reveal sequence.
@@ -34,7 +42,7 @@ Unless explicitly requested otherwise, preserve:
 
 Do not invent personal photos, messages, media, or features. Do not replace the reconstructed experience with a generic birthday template. Treat unrequested visual and interaction changes as regressions.
 
-### 4. Use tools deliberately
+### 5. Use tools deliberately
 
 - **GitHub:** verify source/branch/commit, work on a task branch, inspect Actions/PR evidence, and submit a PR. Never push directly to main.
 - **Linear:** search before creating; track substantive tasks with scope, acceptance criteria, non-goals, evidence, risks, and validation.
@@ -44,15 +52,15 @@ Do not invent personal photos, messages, media, or features. Do not replace the 
 - **OpenAI Developers:** use only for OpenAI API/SDK/agent tasks and when a dedicated documentation action is callable.
 - These are agent-side integrations, not app runtime dependencies. Never add connector packages or credentials to the application just so an assistant can use them.
 
-### 5. Engineering method
+### 6. Engineering method
 
 For substantial changes: plan scope and risks; add focused regression coverage first when practical; implement the smallest complete change; debug by reproducing and isolating hypotheses; review the diff for visual drift, behavior changes, accessibility regressions, secrets, generated files, and unrelated edits; run targeted and applicable quality checks; update Linear/docs; submit a GitHub PR.
 
-### 6. Validation evidence
+### 7. Validation evidence
 
 Use only **PASS**, **FAIL**, **BLOCKED**, or **NOT RUN**. Never say tests passed unless the relevant command ran successfully. A successful build does not prove visual correctness. A green CI run proves only the exact commit and jobs executed.
 
-### 7. Final report
+### 8. Final report
 
 For meaningful work, report requested outcome, repository/branch/commit, files inspected and changed, exact validation commands/results, GitHub PR and Linear references, and remaining risks.
 
