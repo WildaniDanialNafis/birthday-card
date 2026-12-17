@@ -65,3 +65,4 @@ When a vendor changes its discovery rules, verify the current official documenta
 - [Aider conventions](https://aider.chat/docs/usage/conventions.html)
 - [Cursor project rules](https://docs.cursor.com/context/rules)
 - [Devin Desktop rules and AGENTS.md support](https://docs.devin.ai/desktop/devin-desktop-faq)
+- [Devin CLI rules, `.devin/rules/`, and `trigger` frontmatter](https://docs.devin.ai/cli/extensibility/rules)
