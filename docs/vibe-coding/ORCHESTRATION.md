@@ -1,106 +1,101 @@
 # Birthday Card — Multi-Agent Orchestration
 
-> Canonical operating model for coordinated AI-assisted work in this repository. This document defines roles and handoffs; it does not grant permission to bypass the product owner's approval or the repository's safety rules.
+> Canonical operating model for coordinated AI-assisted work in this repository. This document defines roles and handoffs; it does not grant permission to bypass the Product Owner's approval or repository safety rules.
 
 ## 1. Authority and decision rights
 
 - **Product Owner — user:** owns product direction, priorities, acceptance criteria, scope changes, and final approval for merge and deployment.
-- **Orchestrator — Claude:** when explicitly acting as orchestrator, translates the product owner's request into bounded tasks, selects suitable workers, maintains the shared plan, reviews worker handoffs, resolves integration issues, and presents one coherent result to the product owner.
-- **Workers — Gemini, Codex, and other available agents:** execute only the task assigned in their Task Brief, report evidence, and do not independently redefine scope or claim authority over product decisions.
-- **Canonical repository contract:** `AGENTS.md` and the documents it links remain authoritative. This orchestration document supplements them; it does not override product, design, security, or engineering constraints.
+- **ChatGPT — advisory reviewer and planning partner:** supports requirements, architecture/specification, evidence review, and testing decisions. It must be transparent about unavailable local execution or browser access.
+- **Codex — default implementation worker:** executes approved, bounded implementation tasks, follows repository instructions, works on a task branch, and returns exact diffs/commits and validation evidence.
+- **Claude — optional orchestrator/analyst:** may coordinate tasks, research, or architecture when available and explicitly assigned by the Product Owner. Claude availability is not a dependency for project progress.
+- **Other agents — optional bounded workers:** Gemini and other agents may execute discrete tasks when available, with explicit ownership and acceptance criteria.
 
-The product owner remains the decision-maker. The orchestrator coordinates work but does not approve its own scope changes, merge, or deploy.
+The Product Owner retains decision authority. No agent may independently redefine product scope, approve its own product decisions, merge, or deploy. The default workflow must remain usable when Claude is unavailable or usage-limited.
 
 ## 2. Operating principles
 
-1. **One owner for coordination:** Claude is the single orchestrator for a coordinated task when the user assigns that role. Avoid parallel agents independently editing the same files.
-2. **Bounded delegation:** each worker receives one explicit deliverable, relevant paths, constraints, acceptance criteria, and validation expectations.
-3. **Written handoffs:** no work is considered ready for integration without a Handoff Report.
-4. **Evidence over claims:** report exact commands, outputs, commit SHAs, and limitations. A plan or generated file is not proof of completion.
-5. **Minimal integration:** preserve existing behavior and avoid unrelated cleanup, speculative abstractions, and duplicated sources of truth.
-6. **User approval at decision gates:** ask the product owner when scope, personal content, protected behavior, destructive actions, merge, or deployment requires a decision.
-7. **No assumed agent-to-agent communication:** use direct agent dispatch only when the active environment exposes and verifies it. Otherwise, Claude prepares the Task Brief and the user relays it to the worker, then returns the worker's Handoff Report.
+1. **Clear accountability:** one Product Owner; one implementation owner per task; an explicitly assigned orchestrator only when useful.
+2. **Bounded work:** every implementation task has one deliverable, owned paths, constraints, acceptance criteria, and validation expectations.
+3. **No overlapping edits:** never assign concurrent workers the same files without a deliberate integration plan.
+4. **Written handoffs:** implementation is not ready for review without a Handoff Report.
+5. **Evidence over claims:** report exact commands, outputs, commit SHAs, and limitations. A plan or generated file is not proof of completion.
+6. **Minimal integration:** preserve existing behavior and avoid unrelated cleanup, speculative abstractions, and duplicated sources of truth.
+7. **Approval gates:** ask the Product Owner about scope, personal content, protected behavior, destructive actions, commit/PR, merge, or deployment as applicable.
+8. **No assumed agent dispatch:** use direct dispatch only when the active environment exposes and verifies it. Otherwise use a user-mediated handoff.
 
 ## 3. Standard workflow
 
 ### Stage A — Intake and plan
 
-Claude:
+The coordinating assistant/reviewer:
 1. Reads the complete project-owned Markdown inventory as required by `AGENTS.md`.
 2. Verifies repository, base branch, task branch, current commit, working-tree state, and related PR/Linear issue.
 3. Restates the requested outcome, acceptance criteria, constraints, and non-goals.
-4. Splits work only where parallel execution has a clear benefit and file ownership can be separated.
-5. Identifies dependencies, shared-file conflicts, validation steps, and approval gates.
-6. Presents the plan and Task Briefs. Do not delegate ambiguous or unapproved product decisions.
+4. Identifies dependencies, shared-file conflicts, validation steps, and approval gates.
+5. Prepares a Task Brief for the implementation owner. Parallelize only when independent file ownership is possible.
+6. Requests a Product Owner decision when the task cannot be bounded without guessing.
 
 ### Stage B — Task Brief
 
-Every delegated task must use the template in section 4. The brief must identify:
-- one accountable worker;
+Every implementation task must identify:
+- Product Owner and reviewer/coordinator;
+- one accountable implementation worker;
 - exact deliverable and file ownership;
-- relevant source-of-truth documents;
+- source-of-truth documents;
 - acceptance criteria and explicit non-goals;
 - constraints and dependencies;
 - required checks and expected evidence;
-- branch/commit expectations and handoff format.
+- base/task branch expectations and handoff format.
 
-If a task cannot be bounded without guessing, stop and ask the product owner one focused question.
+Use the template in section 4.
 
 ### Stage C — Worker execution
 
-The worker:
-1. Reads the repository instructions and all required project-owned Markdown files before acting.
-2. Verifies its repository, branch, and starting commit.
+The implementation worker:
+1. Reads repository instructions and all required project-owned Markdown files before acting.
+2. Verifies repository, branch, and starting commit.
 3. Works only within the assigned scope and owned paths.
-4. Does not edit files owned by another worker without coordinating through Claude.
-5. Does not merge, deploy, change protected product decisions, or claim unrun checks.
-6. Reports blockers immediately rather than silently changing the task.
+4. Does not edit files owned by another worker without explicit coordination.
+5. Does not change protected product decisions, commit, merge, or deploy without authorization.
+6. Reports blockers rather than silently changing the task.
+7. Returns a Handoff Report with exact validation evidence.
 
-Workers should use isolated task branches when repository writes are involved. Never have multiple workers concurrently update the same branch or same file set without an explicit integration plan.
+Codex is the default worker, not an exclusive one. The Product Owner may assign another available worker. Never assume Claude or another agent can dispatch work to a different agent.
 
-### Stage D — Handoff
+### Stage D — Review and integration
 
-The worker submits the Handoff Report template in section 5. Claude checks that the report is complete and that the referenced commit, files, and validation evidence are verifiable.
-
-A handoff with missing evidence is **incomplete**, not implicitly approved.
-
-### Stage E — Review and integration
-
-Claude:
+The reviewer/coordinator:
 1. Compares the handoff against the Task Brief and acceptance criteria.
-2. Inspects the actual diff, changed paths, commit ancestry, and any conflicts.
+2. Inspects the actual diff, changed paths, commit ancestry, and conflicts.
 3. Checks for scope drift, secrets, generated files, duplicated policy, contradictory instructions, and regressions.
 4. Re-runs or requests relevant validation when worker evidence is insufficient or cannot be verified.
-5. Integrates only accepted work, preserving attribution and traceability.
-6. Updates canonical documentation, compatibility adapters, Linear, and the PR as needed.
-7. Reports unresolved issues and requests product-owner decisions where required.
+5. Reports unresolved issues and requests Product Owner decisions where required.
 
-Claude must not treat a worker's self-review as a substitute for integration review.
+A worker's self-review is not a substitute for independent review. ChatGPT can review connected GitHub content and supplied evidence, but must not claim to have inspected a local working tree or browser unless that access actually occurred.
 
-### Stage F — Product-owner review and release gate
+### Stage E — Product Owner acceptance and release
 
-Claude presents a concise review package:
+Present a concise review package:
 - requested outcome and acceptance criteria;
-- workers and their deliverables;
+- implementation owner and deliverables;
 - files and commits included;
 - validation evidence and status;
 - review findings, unresolved risks, and deviations;
-- PR link and exact base/head refs.
+- PR link and exact base/head refs, if a PR exists.
 
-The product owner decides whether to approve scope changes and merge. Deployment always requires separate explicit authorization. A green check or open PR is not approval to merge.
+The Product Owner decides whether to accept the work and separately authorizes commit/PR, merge, and deployment. A green check or open PR is not approval to merge.
 
 ## 4. Task Brief template
-
-Use this template for every delegated task:
 
 ~~~markdown
 # Task Brief: <short task name>
 
-- Orchestrator: Claude
-- Assigned worker: <agent>
+- Product Owner:
+- Reviewer / coordinator:
+- Implementation worker:
 - Repository: WildaniDanialNafis/birthday-card
 - Base branch and commit: <branch> / <sha>
-- Worker branch: <branch>
+- Task branch: <branch>
 - Related issue / PR: <link or none>
 
 ## Outcome
@@ -119,9 +114,10 @@ Use this template for every delegated task:
 - <explicit non-goals>
 
 ## Constraints
-- Preserve all repository and product-owner requirements.
-- Do not merge or deploy.
+- Follow AGENTS.md and all repository instructions.
+- Preserve protected product behavior and personal content.
 - Do not edit paths assigned to another worker.
+- Do not commit, merge, or deploy without authorization.
 - Do not invent product facts, personal content, APIs, or test results.
 
 ## Validation
@@ -134,8 +130,6 @@ Return the Handoff Report defined in docs/vibe-coding/ORCHESTRATION.md.
 
 ## 5. Handoff Report template
 
-Every worker returns:
-
 ~~~markdown
 # Handoff Report: <short task name>
 
@@ -147,7 +141,7 @@ Every worker returns:
 - Related PR:
 
 ## Summary
-<what was completed; distinguish completed from partial>
+<completed, partial, and blocked work>
 
 ## Files changed
 - `path` — <reason>
@@ -165,48 +159,46 @@ Every worker returns:
 <known regressions, assumptions, unverified behavior, blockers>
 
 ## Decisions needed
-<questions for Claude or product owner; write "None" if none>
+<questions for Product Owner; write "None" if none>
 ~~~
 
-A worker must not label a check PASS without running it successfully. If a worker cannot provide a commit or exact diff, state that explicitly; Claude must not infer that the work is present in the repository.
+A worker must not label a check PASS without running it successfully. If a worker cannot provide a commit or exact diff, state that explicitly; do not infer that work is present in the repository.
 
 ## 6. Parallel work and conflict management
 
-Parallelize only independent deliverables. Before delegation, Claude assigns explicit path ownership and identifies shared dependencies.
-
 - One worker owns a given file set at a time.
-- Shared canonical documents should normally be edited by Claude during integration, not by multiple workers.
+- Shared canonical documents should have one named editor during each task.
 - Workers must not rebase, force-push, or overwrite another worker's branch without coordination.
-- If two handoffs conflict, Claude compares both against the original brief and acceptance criteria, then asks the product owner if the conflict represents a product decision.
+- If handoffs conflict, compare them against the original brief; ask the Product Owner if the conflict represents a product decision.
 - Do not combine unrelated work merely to reduce the number of PRs.
 
 ## 7. GitHub and Linear boundaries
 
-- Use a task branch based on the verified `main` commit and submit a PR.
-- Never push task work directly to `main`.
+- Use a task branch based on the verified `main` commit.
 - Keep PRs focused and describe task ownership, integration decisions, and validation evidence.
-- Link the relevant Linear issue; search before creating a duplicate.
-- Do not merge or deploy without explicit product-owner authorization.
+- Search Linear before creating a duplicate issue.
+- Do not commit, open a PR, merge, or deploy unless the current task has the corresponding authorization.
+- Merge and deployment require separate explicit Product Owner approval.
 - Keep credentials and private data out of Task Briefs, handoffs, commits, PRs, and logs.
 
 ## 8. When direct agent dispatch is unavailable
 
-Claude must not imply that Gemini, Codex, or another agent was invoked when no verified dispatch action exists. In that case:
-1. Claude prepares a complete Task Brief.
-2. The product owner sends it to the selected agent.
-3. The product owner returns the agent's complete Handoff Report and any relevant diff/commit reference.
-4. Claude verifies the evidence and performs integration review.
+Do not imply that another agent was invoked when no verified dispatch action exists. Use a relay:
+1. The coordinator prepares a complete Task Brief.
+2. The Product Owner sends it to the selected worker.
+3. The Product Owner returns the worker's complete Handoff Report and relevant diff/commit reference.
+4. The reviewer verifies the evidence.
 
-This relay workflow is the default whenever direct agent-to-agent execution is unavailable or uncertain.
+If Claude is unavailable, the Product Owner may work directly with ChatGPT for specification/review and Codex for implementation. No orchestration role is mandatory for progress.
 
 ## 9. Definition of done
 
-A coordinated task is ready for product-owner review only when:
-- all accepted Task Brief deliverables have Handoff Reports;
-- the actual changes and commit ancestry are inspected;
-- acceptance criteria and required checks have evidence;
-- integration conflicts and review findings are resolved or disclosed;
+A task is ready for Product Owner review only when:
+- acceptance criteria are addressed or explicitly marked incomplete;
+- actual changes and commit ancestry are inspected;
+- required checks have evidence;
+- conflicts and review findings are resolved or disclosed;
 - documentation and issue/PR metadata are consistent;
-- no merge or deployment is performed without explicit approval.
+- no unauthorized commit, merge, or deployment has occurred.
 
-The orchestrator's final report must distinguish **implemented**, **reviewed**, **merged**, and **deployed**. These are separate states.
+The final report must distinguish **implemented**, **reviewed**, **committed**, **merged**, and **deployed**. These are separate states.
