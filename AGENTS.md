@@ -68,6 +68,7 @@ Read these documents for every substantive coding task:
 - [AI Toolchain & Plugin Integrations](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md)
 - [Project Context](docs/vibe-coding/PROJECT-CONTEXT.md)
 - [AI Agent Instruction File Compatibility](docs/vibe-coding/AGENT-FILE-COMPATIBILITY.md)
+- [Multi-Agent Orchestration](docs/vibe-coding/ORCHESTRATION.md)
 
 Agent-specific files such as `CLAUDE.md`, `GEMINI.md`, Cursor rules, Copilot instructions, and other adapters are compatibility entry points only. `AGENTS.md` and the canonical documents above remain the single source of truth.
 
