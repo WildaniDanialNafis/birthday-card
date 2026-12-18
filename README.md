@@ -1,16 +1,17 @@
-# Birthday For Mas Yusfi — V2
+# Birthday For Mas Yusfi — V3
 
 A personal birthday experience from Nafis for Mas Yusfi, built with Next.js and exported as a static site.
 
-## V2 experience
+## V3 experience
 
-- A redesigned opening invitation and editorial birthday-card hero.
-- A sticky, keyboard-accessible section navigation.
-- A more expressive letter, listening moment, wishes list, and closing interaction.
-- A cohesive midnight-plum, warm-paper, and soft-brass visual system.
-- Responsive layouts for small phones through desktop screens.
-- Reduced-motion support and visible keyboard focus states.
-- One-shot candle interaction with a clear disabled state after activation.
+- A premium opening invitation with keyboard focus management and scroll locking.
+- A responsive sticky navigation that highlights the section currently in view.
+- An editorial birthday-card layout for the letter, wishes, music, and closing moment.
+- User-initiated music playback with a deferred YouTube embed.
+- A one-shot candle interaction with reduced-motion support and an accessible completion state.
+- A share action using native sharing where available, with a clipboard fallback.
+- Responsive touch targets, visible keyboard focus, and reduced-motion support.
+- Personal content and approved media remain separate from the presentation layer.
 
 ## Local development
 
