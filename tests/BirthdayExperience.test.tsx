@@ -54,6 +54,7 @@ describe("BirthdayExperience opening gate", () => {
 
     expect(document.querySelector("main")).toHaveAttribute("aria-hidden", "false");
     expect(document.querySelector("#hero-title")).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Lewati ke konten utama" })).toHaveAttribute("href", "#top");
     expect(document.documentElement.dataset.inputMode).toBe("keyboard");
   });
 
