@@ -15,6 +15,11 @@ export function Reveal({ children, className = "" }: RevealProps) {
     const element = elementRef.current;
     if (!element) return;
 
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
+      return;
+    }
+
     if (!("IntersectionObserver" in window)) {
       setVisible(true);
       return;
@@ -43,7 +48,7 @@ export function Reveal({ children, className = "" }: RevealProps) {
     .join(" ");
 
   return (
-    <div ref={elementRef} className={classes}>
+    <div ref={elementRef} className={classes} inert={!visible}>
       {children}
     </div>
   );
