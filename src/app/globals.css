@@ -2630,3 +2630,26 @@ a:focus-visible, button:focus-visible {
   .opening-gate__button { margin-top: 12px; }
   .opening-gate__signature { margin-top: 8px; font-size: 16px; }
 }
+
+
+/* V3: subtle reading progress, updated without rerendering the page. */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: #ffffff12;
+}
+.reading-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-rose), #f1c99f);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress__bar { will-change: auto; }
+}
