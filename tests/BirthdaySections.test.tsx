@@ -15,7 +15,7 @@ describe("BirthdaySections candle interaction", () => {
     fireEvent.click(button);
     fireEvent.click(button);
 
-    expect(screen.getByRole("status")).toHaveTextContent(/impian/i);
+    expect(screen.getByText(/Semoga semua impian Mas tercapai/i)).toHaveAttribute("role", "status");
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(celebrate).toHaveBeenCalledOnce();
