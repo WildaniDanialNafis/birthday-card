@@ -64,6 +64,7 @@ export function BirthdaySections() {
     if (sharing.current) return;
     sharing.current = true;
     setSharePending(true);
+    setShareStatus("");
     const shareData = {
       title: birthday.copy.metadata.title,
       text: birthday.copy.metadata.description,
