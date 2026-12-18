@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { birthday } from "@/data/birthday";
 import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 import { celebrate } from "@/components/celebrate";
+import { SectionNavigation } from "@/components/SectionNavigation";
 
 const copy = birthday.copy;
 
@@ -184,11 +185,7 @@ export function BirthdayExperience() {
           <a className="wordmark" href="#top" aria-label={copy.header.ariaLabel}>
             {copy.header.brand} <span>{birthday.name.toLowerCase()}.</span>
           </a>
-          <nav className="site-topline__nav" aria-label="Navigasi halaman">
-            <a href="#pesan">Surat</a>
-            <a href="#doa">Doa</a>
-            <a href="#penutup">Penutup</a>
-          </nav>
+          <SectionNavigation />
           <span className="site-topline__date">{copy.header.date}</span>
         </header>
 
