@@ -2600,3 +2600,33 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }
 }
+
+
+/* Keep the V3 opening invitation compact on phones after the desktop overrides. */
+@media (max-width: 680px) {
+  .opening-gate { padding: 30px 27px 58px; }
+  .opening-gate__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    width: min(420px, 100%);
+    padding: 8px 0;
+  }
+  .opening-gate__copy-column { width: 100%; }
+  .opening-gate__hello { margin-top: 16px; font-size: 27px; }
+  .opening-gate h1 { font-size: clamp(49px, 13.5vw, 65px); }
+  .opening-gate__copy { margin: 15px auto 0; font-size: 15px; line-height: 1.7; }
+  .opening-gate__button { margin-top: 18px; }
+  .opening-gate__signature { margin-top: 14px; font-size: 17px; }
+}
+
+@media (max-width: 680px) and (max-height: 700px) {
+  .opening-gate { padding: 18px 22px 46px; }
+  .opening-gate__content { gap: 8px; padding-block: 0; }
+  .opening-gate__hello { margin-top: 9px; font-size: 23px; }
+  .opening-gate h1 { margin-top: 4px; font-size: clamp(40px, 11vw, 54px); }
+  .opening-gate__copy { margin-top: 9px; font-size: 14px; }
+  .opening-gate__button { margin-top: 12px; }
+  .opening-gate__signature { margin-top: 8px; font-size: 16px; }
+}
