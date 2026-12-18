@@ -51,6 +51,23 @@ describe("BirthdaySections candle interaction", () => {
     expect(button).toBeEnabled();
   });
 
+  it("clears an earlier share announcement when a later share is cancelled", async () => {
+    const abort = Object.assign(new Error("Share cancelled"), { name: "AbortError" });
+    const share = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(abort);
+    Object.defineProperty(navigator, "share", { configurable: true, value: share });
+
+    render(<BirthdaySections />);
+    const button = screen.getByRole("button", { name: "Bagikan kartu" });
+    const status = screen.getByRole("status");
+
+    fireEvent.click(button);
+    await waitFor(() => expect(status).toHaveTextContent("Terima kasih sudah membagikan kartu ini."));
+
+    fireEvent.click(button);
+    await waitFor(() => expect(status).toHaveTextContent(""));
+    expect(button).toBeEnabled();
+  });
+
   it("copies the card URL when native sharing is unavailable", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
