@@ -2533,3 +2533,30 @@ a:focus-visible, button:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* V3: accessible share action in the page footer. */
+.site-footer__share {
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-rose);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.site-footer__share:hover {
+  border-color: var(--color-rose);
+  background: var(--v2-glow);
+}
+.site-footer__share:focus-visible {
+  outline: 2px solid #f1c99f;
+  outline-offset: 4px;
+}
+.site-footer__share-status {
+  color: var(--color-muted);
+  font-size: 12px;
+}
