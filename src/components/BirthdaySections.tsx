@@ -56,6 +56,34 @@ export function MusicSection() {
 export function BirthdaySections() {
   const [surpriseShown, setSurpriseShown] = useState(false);
   const celebrated = useRef(false);
+  const [shareStatus, setShareStatus] = useState("");
+
+  const shareCard = async () => {
+    const shareData = {
+      title: birthday.copy.metadata.title,
+      text: birthday.copy.metadata.description,
+      url: window.location.href,
+    };
+
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share(shareData);
+        setShareStatus(copy.footer.shareSuccess);
+        return;
+      }
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareData.url);
+        setShareStatus(copy.footer.shareCopied);
+        return;
+      }
+
+      setShareStatus(copy.footer.shareUnavailable);
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      setShareStatus(copy.footer.shareError);
+    }
+  };
 
   const blowCandle = () => {
     if (celebrated.current) return;
@@ -180,7 +208,11 @@ export function BirthdaySections() {
       <footer className="site-footer">
         <span>{copy.footer.note}</span>
         <span>{copy.footer.date}</span>
+        <button className="site-footer__share" type="button" onClick={shareCard}>
+          {copy.footer.share}
+        </button>
         <a href="#top">{copy.footer.backToTop}</a>
+        <span className="site-footer__share-status" role="status" aria-live="polite">{shareStatus}</span>
       </footer>
     </>
   );
