@@ -45,7 +45,7 @@ describe("ReadingProgress", () => {
 
     expect(progress).toHaveAttribute("aria-valuenow", "75");
     expect(progress.querySelector(".reading-progress__bar")).toHaveStyle({
-      transform: "scaleX(0.5)",
+      transform: "scaleX(0.75)",
     });
   });
 
