@@ -57,8 +57,13 @@ export function BirthdaySections() {
   const [surpriseShown, setSurpriseShown] = useState(false);
   const celebrated = useRef(false);
   const [shareStatus, setShareStatus] = useState("");
+  const [sharePending, setSharePending] = useState(false);
+  const sharing = useRef(false);
 
   const shareCard = async () => {
+    if (sharing.current) return;
+    sharing.current = true;
+    setSharePending(true);
     const shareData = {
       title: birthday.copy.metadata.title,
       text: birthday.copy.metadata.description,
@@ -82,6 +87,9 @@ export function BirthdaySections() {
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
       setShareStatus(copy.footer.shareError);
+    } finally {
+      sharing.current = false;
+      setSharePending(false);
     }
   };
 
@@ -208,7 +216,13 @@ export function BirthdaySections() {
       <footer className="site-footer">
         <span>{copy.footer.note}</span>
         <span>{copy.footer.date}</span>
-        <button className="site-footer__share" type="button" onClick={shareCard}>
+        <button
+          className="site-footer__share"
+          type="button"
+          onClick={shareCard}
+          disabled={sharePending}
+          aria-busy={sharePending}
+        >
           {copy.footer.share}
         </button>
         <a href="#top">{copy.footer.backToTop}</a>
