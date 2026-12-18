@@ -15,10 +15,11 @@ describe("Reveal", () => {
       disconnect() { disconnect(); }
     });
 
-    render(<Reveal><div data-testid="content">Content</div></Reveal>);
+    render(<Reveal><div data-testid="content">Content</div><button type="button">Reveal action</button></Reveal>);
     const content = screen.getByTestId("content").parentElement;
     expect(content).toHaveClass("reveal--pending");
-    expect(content).toHaveAttribute("inert");
+    expect(content).not.toHaveAttribute("inert");
+    expect(screen.getByRole("button", { name: "Reveal action" })).toBeInTheDocument();
 
     act(() => {
       callback?.([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
