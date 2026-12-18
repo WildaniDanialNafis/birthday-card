@@ -2173,8 +2173,11 @@ body {
   gap: clamp(14px, 2.5vw, 32px);
 }
 .site-topline__nav a {
+  min-width: 44px;
   min-height: 44px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   align-items: center;
   color: #c7bbc4;
   text-decoration: none;
