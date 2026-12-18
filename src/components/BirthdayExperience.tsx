@@ -180,6 +180,7 @@ export function BirthdayExperience() {
       )}
 
       <main className="birthday-page" aria-hidden={!opened} inert={!opened}>
+        <a className="skip-link" href="#top">Lewati ke konten utama</a>
         <div className="page-grain" aria-hidden="true" />
         <header className="site-topline">
           <a className="wordmark" href="#top" aria-label={copy.header.ariaLabel}>
