@@ -22,19 +22,28 @@ describe("ReadingProgress", () => {
       configurable: true,
       value: 500,
     });
+    let scheduled: FrameRequestCallback | undefined;
     vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
-      callback(0);
+      scheduled = callback;
       return 1;
     });
 
     render(<ReadingProgress />);
     const progress = screen.getByRole("progressbar", { name: "Progres membaca" });
 
+    act(() => scheduled?.(0));
+    expect(progress).toHaveAttribute("aria-valuenow", "50");
+
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      value: 750,
+    });
     act(() => {
       window.dispatchEvent(new Event("scroll"));
+      scheduled?.(16);
     });
 
-    expect(progress).toHaveAttribute("aria-valuenow", "50");
+    expect(progress).toHaveAttribute("aria-valuenow", "75");
     expect(progress.querySelector(".reading-progress__bar")).toHaveStyle({
       transform: "scaleX(0.5)",
     });
