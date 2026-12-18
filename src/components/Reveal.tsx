@@ -48,7 +48,7 @@ export function Reveal({ children, className = "" }: RevealProps) {
     .join(" ");
 
   return (
-    <div ref={elementRef} className={classes} inert={!visible}>
+    <div ref={elementRef} className={classes}>
       {children}
     </div>
   );
