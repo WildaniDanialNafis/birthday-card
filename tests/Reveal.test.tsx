@@ -18,12 +18,22 @@ describe("Reveal", () => {
     render(<Reveal><div data-testid="content">Content</div></Reveal>);
     const content = screen.getByTestId("content").parentElement;
     expect(content).toHaveClass("reveal--pending");
+    expect(content).toHaveAttribute("inert");
 
     act(() => {
       callback?.([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
     });
     await waitFor(() => expect(content).toHaveClass("reveal--visible"));
+    expect(content).not.toHaveAttribute("inert");
     expect(disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("reveals immediately when reduced motion is requested", () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true })));
+    render(<Reveal><div data-testid="content">Content</div></Reveal>);
+    const wrapper = screen.getByTestId("content").parentElement;
+    expect(wrapper).toHaveClass("reveal--visible");
+    expect(wrapper).not.toHaveAttribute("inert");
   });
 
   it("reveals immediately when IntersectionObserver is unavailable", () => {
