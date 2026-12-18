@@ -7,7 +7,8 @@ export function ReadingProgress() {
 
   useEffect(() => {
     const progress = progressRef.current;
-    if (!progress) return;
+    const bar = progress?.querySelector<HTMLElement>(".reading-progress__bar");
+    if (!progress || !bar) return;
 
     let frame = 0;
     const update = () => {
@@ -18,7 +19,7 @@ export function ReadingProgress() {
         ? 0
         : Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
 
-      progress.style.transform = `scaleX(${ratio})`;
+      bar.style.transform = `scaleX(${ratio})`;
       progress.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
     };
     const scheduleUpdate = () => {
@@ -45,8 +46,9 @@ export function ReadingProgress() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={0}
+      ref={progressRef}
     >
-      <div className="reading-progress__bar" ref={progressRef} />
+      <div className="reading-progress__bar" />
     </div>
   );
 }
