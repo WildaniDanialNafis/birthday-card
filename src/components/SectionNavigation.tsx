@@ -14,12 +14,22 @@ export function SectionNavigation() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
+    const visibleSections = new Map<Element, number>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveSection(visible[0].target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target, entry.boundingClientRect.top);
+          } else {
+            visibleSections.delete(entry.target);
+          }
+        }
+
+        const active = [...visibleSections.entries()].sort(
+          ([, aTop], [, bTop]) => aTop - bTop,
+        )[0]?.[0];
+
+        setActiveSection(active?.id ?? null);
       },
       { rootMargin: "-22% 0px -62% 0px", threshold: 0 },
     );
