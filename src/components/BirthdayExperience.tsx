@@ -5,6 +5,7 @@ import { birthday } from "@/data/birthday";
 import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 import { celebrate } from "@/components/celebrate";
 import { SectionNavigation } from "@/components/SectionNavigation";
+import { ReadingProgress } from "@/components/ReadingProgress";
 
 const copy = birthday.copy;
 
@@ -180,6 +181,7 @@ export function BirthdayExperience() {
       )}
 
       <main className="birthday-page" aria-hidden={!opened} inert={!opened}>
+        <ReadingProgress />
         <a className="skip-link" href="#top">Lewati ke konten utama</a>
         <div className="page-grain" aria-hidden="true" />
         <header className="site-topline">
