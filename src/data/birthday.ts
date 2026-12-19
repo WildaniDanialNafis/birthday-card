@@ -94,6 +94,11 @@ export const birthday = {
       note: "dari Nafis untuk Mas Yusfi",
       date: "DESEMBER · 2026",
       backToTop: "kembali ke atas ↑",
+      share: "Bagikan kartu",
+      shareSuccess: "Terima kasih sudah membagikan kartu ini.",
+      shareCopied: "Tautan kartu berhasil disalin.",
+      shareUnavailable: "Fitur berbagi tidak tersedia di browser ini.",
+      shareError: "Belum berhasil membagikan tautan kartu.",
     },
     music: {
       eyebrow: "LAGU UNTUK MAS",

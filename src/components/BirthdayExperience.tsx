@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { birthday } from "@/data/birthday";
 import { BirthdaySections, MusicSection } from "@/components/BirthdaySections";
 import { celebrate } from "@/components/celebrate";
+import { SectionNavigation } from "@/components/SectionNavigation";
+import { ReadingProgress } from "@/components/ReadingProgress";
 
 const copy = birthday.copy;
 
@@ -72,6 +74,7 @@ export function BirthdayExperience() {
     gate.focus({ preventScroll: true });
 
     const root = document.documentElement;
+    const previousInputMode = root.dataset.inputMode;
     root.dataset.inputMode = "pointer";
     const onTabMode = (event: KeyboardEvent) => {
       if (event.key === "Tab") root.dataset.inputMode = "keyboard";
@@ -112,6 +115,11 @@ export function BirthdayExperience() {
       window.removeEventListener("keydown", onTabMode);
       window.removeEventListener("keydown", onTrapFocus);
       window.removeEventListener("pointerdown", onPointerMode);
+      if (previousInputMode === undefined) {
+        delete root.dataset.inputMode;
+      } else {
+        root.dataset.inputMode = previousInputMode;
+      }
     };
   }, [opened]);
 
@@ -173,11 +181,14 @@ export function BirthdayExperience() {
       )}
 
       <main className="birthday-page" aria-hidden={!opened} inert={!opened}>
+        <ReadingProgress />
+        <a className="skip-link" href="#top">Lewati ke konten utama</a>
         <div className="page-grain" aria-hidden="true" />
         <header className="site-topline">
           <a className="wordmark" href="#top" aria-label={copy.header.ariaLabel}>
             {copy.header.brand} <span>{birthday.name.toLowerCase()}.</span>
           </a>
+          <SectionNavigation />
           <span className="site-topline__date">{copy.header.date}</span>
         </header>
 

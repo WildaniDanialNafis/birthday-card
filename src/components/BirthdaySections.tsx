@@ -11,7 +11,7 @@ export function MusicSection() {
   const embedUrl = new URL(birthday.music.youtubeEmbed);
   embedUrl.searchParams.set("start", "0");
   embedUrl.searchParams.set("playsinline", "1");
-  embedUrl.searchParams.set("autoplay", "1");
+  embedUrl.searchParams.set("autoplay", "0");
 
   return (
     <section className="music-section section-shell" aria-label={copy.music.eyebrow}>
@@ -43,7 +43,7 @@ export function MusicSection() {
         <iframe
           title={copy.music.playerTitle}
           src={embedUrl.toString()}
-          loading="eager"
+          loading="lazy"
           allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -56,6 +56,43 @@ export function MusicSection() {
 export function BirthdaySections() {
   const [surpriseShown, setSurpriseShown] = useState(false);
   const celebrated = useRef(false);
+  const [shareStatus, setShareStatus] = useState("");
+  const [sharePending, setSharePending] = useState(false);
+  const sharing = useRef(false);
+
+  const shareCard = async () => {
+    if (sharing.current) return;
+    sharing.current = true;
+    setSharePending(true);
+    setShareStatus("");
+    const shareData = {
+      title: birthday.copy.metadata.title,
+      text: birthday.copy.metadata.description,
+      url: window.location.href,
+    };
+
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share(shareData);
+        setShareStatus(copy.footer.shareSuccess);
+        return;
+      }
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareData.url);
+        setShareStatus(copy.footer.shareCopied);
+        return;
+      }
+
+      setShareStatus(copy.footer.shareUnavailable);
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      setShareStatus(copy.footer.shareError);
+    } finally {
+      sharing.current = false;
+      setSharePending(false);
+    }
+  };
 
   const blowCandle = () => {
     if (celebrated.current) return;
@@ -125,7 +162,7 @@ export function BirthdaySections() {
         </section>
       )}
 
-      <section className="wishes-section section-shell" aria-labelledby="wishes-title">
+      <section className="wishes-section section-shell" id="doa" aria-labelledby="wishes-title">
         <Reveal className="wishes-section__intro">
           <span className="eyebrow">{copy.wishes.eyebrow}</span>
           <h2 id="wishes-title">
@@ -148,7 +185,7 @@ export function BirthdaySections() {
         </div>
       </section>
 
-      <section className="closing-section section-shell" aria-labelledby="closing-title">
+      <section className="closing-section section-shell" id="penutup" aria-labelledby="closing-title">
         <Reveal className="closing-card">
           <div className="closing-card__ornament" aria-hidden="true">✦</div>
           <span className="eyebrow">{copy.closing.eyebrow}</span>
@@ -158,7 +195,13 @@ export function BirthdaySections() {
             <em>{copy.closing.heading[1]}</em>
           </h2>
           <p id="closing-note">{birthday.closing}</p>
-          <button className="button button--primary closing-card__button" type="button" onClick={blowCandle}>
+          <button
+            className="button button--primary closing-card__button"
+            type="button"
+            onClick={blowCandle}
+            disabled={surpriseShown}
+            aria-pressed={surpriseShown}
+          >
             {copy.closing.button} <span aria-hidden="true">✧</span>
           </button>
           {surpriseShown && (
@@ -174,7 +217,17 @@ export function BirthdaySections() {
       <footer className="site-footer">
         <span>{copy.footer.note}</span>
         <span>{copy.footer.date}</span>
+        <button
+          className="site-footer__share"
+          type="button"
+          onClick={shareCard}
+          disabled={sharePending}
+          aria-busy={sharePending}
+        >
+          {copy.footer.share}
+        </button>
         <a href="#top">{copy.footer.backToTop}</a>
+        <span className="site-footer__share-status" role="status" aria-live="polite">{shareStatus}</span>
       </footer>
     </>
   );
